@@ -48,9 +48,15 @@
         <label for="health_facility_id" class="form-label font-semibold mb-6px block">
           Fasilitas Kesehatan Tujuan <span class="text-danger">*</span>
         </label>
+        <input hidden id="facility-query" class="form-control" type="search" maxlength="120" autocomplete="off"
+               placeholder="Ketik nama faskes atau kota" data-url="{{ url_for('citizen.search_service_facilities') }}">
+        <div id="facility-matches" class="facility-matches"></div>
+        <small id="facility-feedback" role="status"></small>
+        <small id="facility-source" hidden>Data tambahan © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></small>
+        <script defer src="{{ url_for('static', filename='js/service-facility-search.js') }}"></script>
         {{ form.health_facility_id(class="form-control" + (" is-invalid" if form.health_facility_id.errors else "")) }}
         <small class="block text-muted text-xs mt-1">
-          Hanya fasilitas kesehatan mitra dengan status aktif yang tersedia untuk rujukan.
+          Pengajuan melalui SehatWarga merupakan simulasi.
         </small>
         {% for error in form.health_facility_id.errors %}
           <div class="form-error text-danger text-xs mt-1">{{ error }}</div>
@@ -81,6 +87,16 @@
           <div class="form-error text-danger text-xs mt-1">{{ error }}</div>
         {% endfor %}
       </div>
+
+      <section class="form-group mb-5" id="clinic-booking" hidden>
+        <h2>Jadwal poli</h2>
+        <ul id="clinic-hours"></ul>
+        <label for="clinic-session">Sesi kunjungan</label>
+        <select class="form-control" name="clinic_session_id" id="clinic-session" data-selected="{{ request.form.get('clinic_session_id', '') }}"></select>
+        <small>Nomor antrean berlaku untuk poli, tanggal, dan sesi yang dipilih.</small>
+      </section>
+      <script id="clinic-calendar" type="application/json">{{ calendar|tojson }}</script>
+      <script defer src="{{ url_for('static', filename='js/clinic-booking.js') }}"></script>
 
       <!-- Complaint / Requirement Summary -->
       <div class="form-group mb-7">

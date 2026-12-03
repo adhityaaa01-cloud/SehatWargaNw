@@ -14,10 +14,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{% block title %}SehatWarga — Layanan dalam satu ruang{% endblock %}</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/assistant.css') }}">
+  {% if request.endpoint == 'assistant.chat_page' %}<link rel="stylesheet" href="{{ url_for('static', filename='css/assistant.css') }}">{% endif %}
   {% if request.endpoint in ['main.index', 'facilities.list_facilities', 'facilities.detail_facility'] %}<link rel="stylesheet" href="{{ url_for('static', filename='css/mapbox-directory.css') }}">{% endif %}
   <script type="application/json" id="map-settings">{{ map_settings|tojson }}</script>
-  {% if map_settings.configured %}<link rel="stylesheet" href="https://api.mapbox.com/mapbox-gl-js/v3.25.0/mapbox-gl.css">{% endif %}
   {% block extra_css %}{% endblock %}
 </head>
 <body class="{% if is_admin %}admin-shell {% endif %}page-{{ (request.endpoint or 'unknown')|replace('.', '-') }}">
@@ -33,6 +32,7 @@
           {% if is_admin %}
             <span class="nav-section-label">RUANG ADMINISTRASI</span>
             {{ navlink('admin.dashboard', 'Dashboard Admin') }}
+            {{ navlink('admin.accounts', 'Akun warga') }}
             {{ navlink('admin.services_list', 'Pengajuan Layanan') }}
             {{ navlink('admin.complaints_list', 'Pengaduan') }}
             {{ navlink('admin.facilities_list', 'Fasilitas') }}
@@ -60,6 +60,14 @@
         </div>
         <div class="nav-actions">
           {% if current_user.is_authenticated %}
+            <a class="nav-link" href="{{ url_for('notifications.index') }}" aria-label="Notifikasi" title="Notifikasi" data-notice-bell data-owner="{{ current_user.id }}" data-count-url="{{ url_for('notifications.count') }}">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <rect x="2.5" y="5" width="19" height="14" rx="2"/>
+                <path d="m3.5 6.5 8.5 6 8.5-6"/>
+              </svg>
+              <strong data-notice-count></strong>
+            </a>
+            <script defer src="{{ url_for('static', filename='js/notice-count.js') }}"></script>
             <details class="nav-dropdown user-menu"><summary><span class="user-avatar" aria-hidden="true">{{ current_user.name[:1]|upper }}</span><span class="user-name" title="{{ current_user.name }}">{{ current_user.name }}</span>{{ chevron() }}</summary><div class="dropdown-panel">
               {% if current_user.role == 'citizen' %}
                 {{ navlink('citizen.profile', 'Profil Saya') }}
@@ -95,9 +103,20 @@
     {% block footer_content %}
     <a class="footer-brand" href="{{ url_for('main.index') }}"><img class="site-logo" src="{{ url_for('static', filename='images/sehatwarga-logo.svg') }}" width="2172" height="724" alt="SehatWarga — Portal Layanan Warga" loading="lazy"></a><span>Prototype akademik independen.</span>
     <p class="footer-disclaimer">Bukan situs resmi BPJS atau lembaga pemerintah. Pembayaran dan layanan merupakan simulasi.</p>
-    {% if request.endpoint != 'assistant.chat_page' %}<a href="{{ url_for('assistant.chat_page') }}" class="assistant-floating-btn" aria-label="Buka Asisten SehatWarga">Bantuan Asisten <span aria-hidden="true">↗</span></a>{% endif %}
     {% endblock %}
   </div></footer>
+  {% if current_user.is_authenticated %}
+  <aside class="notice-popup" data-notice-popup aria-label="Notifikasi masuk" hidden>
+    <div class="notice-popup-art" aria-hidden="true">✚</div>
+    <button type="button" class="notice-popup-close" aria-label="Tutup notifikasi">×</button>
+    <div class="notice-popup-copy" role="status" aria-live="polite" aria-atomic="true">
+      <small></small><h2></h2><p></p>
+    </div>
+    <form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="btn btn-primary" type="submit">Lihat notifikasi</button>
+    </form>
+  </aside>
+  {% endif %}
   <script defer src="{{ url_for('static', filename='js/main.js') }}"></script>
   {% block extra_js %}{% endblock %}
 </body></html>

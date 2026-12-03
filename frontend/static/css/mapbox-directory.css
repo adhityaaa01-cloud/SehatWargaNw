@@ -79,3 +79,17 @@
 [data-place-details] h4 { margin:1.25rem 0 .4rem; }
 [data-place-details] a { text-decoration:underline; }
 [data-google-info]:not(:empty) { margin-top:.75rem; }
+
+[data-service-detail] {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding-block: 24px 40px;
+}
+[data-service-detail][hidden] { display: none; }
+[data-service-detail] > :is(h1, p) { margin: 0; }
+[data-service-detail] > [data-return-assistant] { margin-bottom: 6px; }
+[data-service-detail] > .mt-5 { width: 100%; margin-top: 8px; }
+[data-service-detail] .map-container-detail { margin-bottom: 16px; }
+[data-service-detail] .facility-route-controls { gap: 16px; }

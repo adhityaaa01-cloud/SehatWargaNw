@@ -1,5 +1,6 @@
 import re
 import unittest
+from unittest.mock import patch
 from datetime import datetime
 from sqlalchemy import select
 from tests import create_test_app
@@ -23,6 +24,13 @@ class Stage9TestCase(unittest.TestCase):
             raise RuntimeError("Could not prepare test facility catalogue")
 
     def setUp(self):
+        self.map_rows = [
+            dict(id="poi-1", name="RS Satu", lat=-7.26, lng=112.75, type_label="Rumah sakit", city="Surabaya"),
+            dict(id="poi-2", name="RS Dua", lat=-7.31, lng=112.79, type_label="Rumah sakit", city="Surabaya"),
+        ]
+        lookup = patch("app.services.mapbox_service.search", return_value={"facilities": self.map_rows})
+        self.lookup = lookup.start()
+        self.addCleanup(lookup.stop)
         self.client = self.app.test_client()
         self.ctx = self.app.app_context()
         self.ctx.push()
@@ -252,7 +260,8 @@ class Stage9TestCase(unittest.TestCase):
     def test_11_nearest_facility_ordering_and_haversine(self):
         """Test facilities are sorted ascending by distance and Haversine is accurate."""
         test_lat, test_lon = -7.2575, 112.7521
-        facilities = find_nearest_facilities(test_lat, test_lon, limit=5)
+        from app.services.assistant_service import process_location_recommendation
+        facilities = process_location_recommendation(test_lat, test_lon)[0]["facilities"]
         self.assertGreaterEqual(len(facilities), 2)
 
         # Verify ascending order
@@ -319,31 +328,24 @@ class Stage9TestCase(unittest.TestCase):
         self.assertNotIn("TEST-S9-INACTIVE", returned_codes)
 
     def test_14_coordinate_integrity(self):
-        """Test facility latitude/longitude in response exactly matches database record."""
-        target_f = db.session.execute(
-            select(HealthFacility).filter(
-                HealthFacility.is_active.is_(True),
-                HealthFacility.latitude.isnot(None),
-            )
-        ).scalars().first()
-        self.assertIsNotNone(target_f)
-
+        """Map markers use coordinates from the Mapbox response."""
+        target_f = self.map_rows[0]
         csrf_token = self.get_csrf_token()
         res = self.client.post(
             "/assistant/chat",
             json={
                 "message": "fasilitas terdekat",
-                "user_location": {"latitude": float(target_f.latitude), "longitude": float(target_f.longitude)},
+                "user_location": {"latitude": target_f["lat"], "longitude": target_f["lng"]},
             },
             headers={"X-CSRFToken": csrf_token},
         )
         self.assertEqual(res.status_code, 200)
         data = res.get_json()
-        matching = [f for f in data["facilities"] if f["id"] == target_f.id]
+        matching = [f for f in data["facilities"] if f["id"] == target_f["id"]]
         self.assertTrue(len(matching) > 0)
         matched = matching[0]
-        self.assertAlmostEqual(matched["latitude"], float(target_f.latitude), places=5)
-        self.assertAlmostEqual(matched["longitude"], float(target_f.longitude), places=5)
+        self.assertAlmostEqual(matched["latitude"], target_f["lat"], places=5)
+        self.assertAlmostEqual(matched["longitude"], target_f["lng"], places=5)
 
     # -------------------------------------------------------------
     # 6. PRIVACY & SECURITY

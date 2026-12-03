@@ -4,7 +4,7 @@
 {% for question,query in [('Cari fasilitas terdekat','Cari rumah sakit terdekat'),('Bagaimana membuat janji berobat?','Bagaimana cara buat janji melalui pengajuan layanan SehatWarga?'),('Cara mengajukan layanan','Bagaimana cara mengajukan layanan SehatWarga?'),('Bagaimana melihat status pengajuan?','Bagaimana cara melihat status layanan dan pengajuan layanan SehatWarga?'),('Bagaimana cara melihat informasi iuran?','Bagaimana cara melihat informasi iuran?')] %}<button type="button" class="suggested-pill" data-query="{{ query }}">{{ question }}<span aria-hidden="true">↗</span></button>{% endfor %}
 {% endmacro %}
 {% block title %}Asisten SehatWarga — Panduan layanan{% endblock %}
-{% block extra_css %}{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/mapbox-directory.css') }}">{% endblock %}
 {% block content %}
 <div class="assistant-container">
 <aside class="assistant-sidebar" aria-label="Identitas dan percakapan"><details class="assistant-panel-details" open><summary>Asisten & percakapan</summary><div class="assistant-panel-body">
@@ -23,7 +23,7 @@
 <details class="conversation-suggestions"><summary>Saran pertanyaan</summary><div class="suggested-questions-area">{{ questions() }}{% if current_user.is_authenticated and current_user.role == 'citizen' %}<button type="button" class="suggested-pill" data-query="Ringkasan kepesertaan saya">Kepesertaan saya</button>{% else %}<button type="button" class="suggested-pill" data-query="Bagaimana cara daftar akun?">Cara daftar akun</button>{% endif %}<button type="button" class="suggested-pill" data-query="Cara membuat pengaduan">Cara membuat pengaduan</button></div></details>
     <div class="assistant-input-area">
       <script type="application/json" id="chat-transcript">{{ transcript|tojson }}</script>
-      <form data-thread="{{ thread or '' }}" id="chat-form" class="assistant-form" data-chat-url="{{ url_for('assistant.chat_api') }}" data-location-url="{{ url_for('assistant.location_api') }}">
+      <form data-thread="{{ thread or '' }}" id="chat-form" data-service-location="{{ url_for('main.service_location') }}" class="assistant-form" data-chat-url="{{ url_for('assistant.chat_api') }}" data-location-url="{{ url_for('assistant.location_api') }}">
         <input type="hidden" name="csrf_token" id="csrf_token" value="{{ csrf_token() }}">
 
         <label for="chat-input" class="sr-only">Pertanyaan untuk asisten</label>

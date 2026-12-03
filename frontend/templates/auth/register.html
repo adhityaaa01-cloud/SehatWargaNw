@@ -16,7 +16,7 @@
 
       <div class="form-group">
         <label for="name" class="form-label">Nama Lengkap</label>
-        {{ form.name(class="form-control" + (" is-invalid" if form.name.errors else ""), placeholder="Nama sesuai identitas", id="name") }}
+        {{ form.name(class="form-control" + (" is-invalid" if form.name.errors else ""), placeholder="Nama peserta simulasi", id="name") }}
         {% for error in form.name.errors %}
           <div class="form-error">{{ error }}</div>
         {% endfor %}
@@ -49,7 +49,20 @@
         </div>
       </div>
 
-      <h2 class="form-section-title">Data kepesertaan</h2>
+      <h2 class="form-section-title">Identitas peserta simulasi</h2>
+      <p class="form-hint">Gunakan data fiktif untuk tugas kuliah ini. Pemeriksaan identitas dilakukan di aplikasi.</p>
+      <div class="form-group">
+        {{ form.nik.label(class="form-label") }}
+        {{ form.nik(class="form-control", inputmode="numeric", maxlength="16", autocomplete="off", placeholder="0000001505900001", aria_describedby="nik-hint") }}
+        <small id="nik-hint">Isi 000000 + tanggal lahir (DDMMYY) + empat digit pilihan. Contoh untuk 15 Mei 1990: 0000001505900001.</small>
+        {% for error in form.nik.errors %}<div class="form-error">{{ error }}</div>{% endfor %}
+      </div>
+      {% for field in (form.birthplace, form.domicile) %}
+        <div class="form-group">
+          {{ field.label(class="form-label") }} {{ field(class="form-control", maxlength="100") }}
+          {% for error in field.errors %}<div class="form-error">{{ error }}</div>{% endfor %}
+        </div>
+      {% endfor %}
       <div class="grid grid-two gap-4">
         <div class="form-group">
           <label for="birth_date" class="form-label">Tanggal Lahir</label>

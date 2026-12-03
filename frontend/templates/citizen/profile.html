@@ -11,11 +11,21 @@
     </div>
 
     <div class="profile-grid">
+      {% set identity = participant.simulation_identity %}
+      {% if identity %}
+        {% for label, value in [('NIK simulasi', '•••• •••• •••• ' ~ identity.nik[-4:]), ('Tempat lahir', identity.birthplace), ('Domisili', identity.domicile)] %}
+          <div class="profile-field"><span class="profile-field-label">{{ label }}</span><span class="profile-field-value">{{ value }}</span></div>
+        {% endfor %}
+      {% endif %}
       <div class="profile-field">
         <span class="profile-field-label">Nama Lengkap</span>
         <span class="profile-field-value">{{ user.name }}</span>
       </div>
 
+      <div class="profile-field">
+        <span class="profile-field-label">ID pengguna</span>
+        <span class="profile-field-value">{{ user.id }}</span>
+      </div>
       <div class="profile-field">
         <span class="profile-field-label">Alamat Email</span>
         <span class="profile-field-value">{{ user.email }}</span>

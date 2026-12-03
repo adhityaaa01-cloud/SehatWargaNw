@@ -1,8 +1,11 @@
 from datetime import date, datetime
 from flask import Blueprint, render_template, request, redirect, url_for, flash, abort
 from flask_login import current_user
-from sqlalchemy import select, func, or_
+from sqlalchemy import case, select, func, or_
+from sqlalchemy.orm import joinedload
 from app.extensions import db
+from app.models.clinic_session import ClinicSession
+from app.services.clinic_queue import DAYS
 from app.models.user import User
 from app.models.participant import Participant
 from app.models.health_facility import HealthFacility
@@ -60,55 +63,33 @@ FACILITY_TYPE_LABELS = {
 @admin_bp.route("/dashboard")
 @role_required("admin")
 def dashboard():
-    total_users = db.session.execute(select(func.count(User.id))).scalar() or 0
-    total_citizens = db.session.execute(
-        select(func.count(User.id)).filter_by(role="citizen")
-    ).scalar() or 0
-    total_active_participants = db.session.execute(
-        select(func.count(Participant.id)).filter_by(membership_status="ACTIVE")
-    ).scalar() or 0
-    total_inactive_participants = db.session.execute(
-        select(func.count(Participant.id)).filter_by(membership_status="INACTIVE")
-    ).scalar() or 0
+    def count_when(condition):
+        return func.count(case((condition, 1)))
 
-    # Facility statistics
-    total_facilities = db.session.execute(select(func.count(HealthFacility.id))).scalar() or 0
-    active_facilities = db.session.execute(
-        select(func.count(HealthFacility.id)).filter_by(is_active=True)
-    ).scalar() or 0
-    inactive_facilities = db.session.execute(
-        select(func.count(HealthFacility.id)).filter_by(is_active=False)
-    ).scalar() or 0
+    total_users, total_citizens = db.session.execute(
+        select(func.count(User.id), count_when(User.role == "citizen"))
+    ).one()
+    total_active_participants, total_inactive_participants = db.session.execute(
+        select(count_when(Participant.membership_status == "ACTIVE"),
+               count_when(Participant.membership_status == "INACTIVE"))
+    ).one()
+    total_facilities, active_facilities, inactive_facilities = db.session.execute(
+        select(func.count(HealthFacility.id), count_when(HealthFacility.is_active.is_(True)),
+               count_when(HealthFacility.is_active.is_(False)))
+    ).one()
+    (total_service_requests, pending_service_requests, verified_service_requests,
+     scheduled_service_requests, completed_service_requests) = db.session.execute(
+        select(func.count(ServiceRequest.id), count_when(ServiceRequest.status == "SUBMITTED"),
+               count_when(ServiceRequest.status == "VERIFIED"), count_when(ServiceRequest.status == "SCHEDULED"),
+               count_when(ServiceRequest.status == "COMPLETED"))
+    ).one()
 
-    # Service Request statistics (Stage 5)
-    total_service_requests = db.session.execute(select(func.count(ServiceRequest.id))).scalar() or 0
-    pending_service_requests = db.session.execute(
-        select(func.count(ServiceRequest.id)).filter_by(status="SUBMITTED")
-    ).scalar() or 0
-    verified_service_requests = db.session.execute(
-        select(func.count(ServiceRequest.id)).filter_by(status="VERIFIED")
-    ).scalar() or 0
-    scheduled_service_requests = db.session.execute(
-        select(func.count(ServiceRequest.id)).filter_by(status="SCHEDULED")
-    ).scalar() or 0
-    completed_service_requests = db.session.execute(
-        select(func.count(ServiceRequest.id)).filter_by(status="COMPLETED")
-    ).scalar() or 0
-
-    # Contribution statistics (Stage 6)
     current_period = get_billing_period_start(date.today())
-    total_month_bills = db.session.execute(
-        select(func.count(Contribution.id)).filter_by(billing_period=current_period)
-    ).scalar() or 0
-    unpaid_month_bills = db.session.execute(
-        select(func.count(Contribution.id)).filter_by(billing_period=current_period, status="UNPAID")
-    ).scalar() or 0
-    overdue_bills = db.session.execute(
-        select(func.count(Contribution.id)).filter_by(status="OVERDUE")
-    ).scalar() or 0
-    paid_month_bills = db.session.execute(
-        select(func.count(Contribution.id)).filter_by(billing_period=current_period, status="PAID")
-    ).scalar() or 0
+    this_month = Contribution.billing_period == current_period
+    total_month_bills, unpaid_month_bills, overdue_bills, paid_month_bills = db.session.execute(
+        select(count_when(this_month), count_when(this_month & (Contribution.status == "UNPAID")),
+               count_when(Contribution.status == "OVERDUE"), count_when(this_month & (Contribution.status == "PAID")))
+    ).one()
     total_simulated_paid = db.session.execute(
         select(func.coalesce(func.sum(Payment.amount), 0)).filter(
             func.date(Payment.paid_at) >= current_period, Payment.status == "SUCCESS"
@@ -120,7 +101,8 @@ def dashboard():
     ).scalars().all()
 
     recent_service_requests = db.session.execute(
-        select(ServiceRequest).order_by(ServiceRequest.created_at.desc()).limit(5)
+        select(ServiceRequest).options(joinedload(ServiceRequest.health_facility), joinedload(ServiceRequest.participant),
+                                       joinedload(ServiceRequest.family_member)).order_by(ServiceRequest.created_at.desc()).limit(5)
     ).scalars().all()
 
     recent_contributions = db.session.execute(
@@ -128,19 +110,12 @@ def dashboard():
     ).scalars().all()
 
     # Complaint statistics (Stage 7)
-    total_complaints = db.session.execute(select(func.count(Complaint.id))).scalar() or 0
-    open_complaints = db.session.execute(
-        select(func.count(Complaint.id)).filter_by(status=STATUS_OPEN)
-    ).scalar() or 0
-    in_progress_complaints = db.session.execute(
-        select(func.count(Complaint.id)).filter_by(status=STATUS_IN_PROGRESS)
-    ).scalar() or 0
-    resolved_complaints = db.session.execute(
-        select(func.count(Complaint.id)).filter_by(status=STATUS_RESOLVED)
-    ).scalar() or 0
-    rejected_complaints = db.session.execute(
-        select(func.count(Complaint.id)).filter_by(status=STATUS_REJECTED)
-    ).scalar() or 0
+    (total_complaints, open_complaints, in_progress_complaints,
+     resolved_complaints, rejected_complaints) = db.session.execute(
+        select(func.count(Complaint.id), count_when(Complaint.status == STATUS_OPEN),
+               count_when(Complaint.status == STATUS_IN_PROGRESS), count_when(Complaint.status == STATUS_RESOLVED),
+               count_when(Complaint.status == STATUS_REJECTED))
+    ).one()
 
     recent_complaints = db.session.execute(
         select(Complaint).order_by(Complaint.created_at.desc(), Complaint.id.desc()).limit(5)
@@ -388,7 +363,7 @@ def service_detail(request_id):
     if not service_req:
         abort(404)
 
-    schedule_form = ScheduleServiceRequestForm(scheduled_date=service_req.scheduled_date)
+    schedule_form = ScheduleServiceRequestForm(scheduled_date=service_req.scheduled_date, scheduled_time=service_req.scheduled_time)
     reject_form = RejectServiceRequestForm()
 
     return render_template(
@@ -449,6 +424,7 @@ def service_schedule(request_id):
                 user_id=current_user.id,
                 note=note,
                 new_scheduled_date=form.scheduled_date.data,
+                new_scheduled_time=form.scheduled_time.data,
             )
             flash(
                 f"Pengajuan {service_req.request_number} berhasil dijadwalkan pada {form.scheduled_date.data.strftime('%d/%m/%Y')}.",
@@ -854,3 +830,60 @@ def complaint_reject(complaint_id):
 
     return redirect(url_for("admin.complaint_detail", complaint_id=complaint.id))
 
+
+
+@admin_bp.get("/accounts")
+@role_required("admin")
+def accounts():
+    term = request.args.get("q", "").strip()[:150]
+    query = select(User).where(User.role == "citizen")
+    if term:
+        fields = [User.name.contains(term, autoescape=True), User.email.contains(term, autoescape=True),
+                  User.participant.has(Participant.participant_number == term)]
+        if term.isascii() and term.isdecimal() and len(term) <= 10:
+            fields.append(User.id == int(term))
+        query = query.where(or_(*fields))
+    page = db.paginate(query.order_by(User.id.desc()), per_page=25, error_out=False)
+    return render_template("admin/accounts/list.html", page=page, term=term), 200, {"Cache-Control": "private, no-store"}
+
+
+@admin_bp.get("/accounts/<int:user_id>")
+@role_required("admin")
+def account_detail(user_id):
+    account = db.first_or_404(select(User).filter_by(id=user_id, role="citizen"))
+    return render_template("admin/accounts/detail.html", account=account, person=account.participant), 200, {"Cache-Control": "private, no-store"}
+
+
+@admin_bp.route("/facilities/<int:facility_id>/sessions", methods=["GET", "POST"])
+@role_required("admin")
+def facility_sessions(facility_id):
+    query = select(HealthFacility).where(HealthFacility.id == facility_id)
+    facility = db.first_or_404(query.with_for_update() if request.method == "POST" else query)
+    sessions = select(ClinicSession).filter_by(facility_id=facility.id)
+    if request.method == "POST":
+        try:
+            if request.form.get("retire"):
+                slot = db.first_or_404(sessions.filter_by(id=request.form.get("retire", type=int)))
+                slot.active = False
+            else:
+                clinic = request.form.get("clinic", "").strip()
+                kind = request.form.get("service_type")
+                day = request.form.get("weekday", type=int)
+                opens, closes = [datetime.strptime(request.form.get(k, ""), "%H:%M").time() for k in ("opens", "closes")]
+                if not 1 <= len(clinic) <= 80 or kind not in VALID_SERVICE_TYPES or day not in range(7) or opens >= closes:
+                    raise ValueError
+                overlap = sessions.filter_by(clinic=clinic, weekday=day, active=True).where(
+                    ClinicSession.opens < closes, ClinicSession.closes > opens)
+                if db.session.scalar(overlap):
+                    raise ValueError
+                db.session.add(ClinicSession(facility_id=facility.id, clinic=clinic, service_type=kind,
+                                             weekday=day, opens=opens, closes=closes))
+            db.session.commit()
+            flash("Jadwal poli diperbarui.", "success")
+        except ValueError:
+            db.session.rollback()
+            flash("Periksa nama poli, layanan, hari, dan jam. Sesi poli tidak boleh bertumpang tindih.", "danger")
+        return redirect(url_for(".facility_sessions", facility_id=facility_id))
+    return render_template("admin/facilities/sessions.html", facility=facility, days=DAYS, kinds=VALID_SERVICE_TYPES,
+                           slots=db.session.scalars(sessions.filter_by(active=True).order_by(
+                               ClinicSession.clinic, ClinicSession.weekday, ClinicSession.opens)).all())

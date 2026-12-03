@@ -1,0 +1,15 @@
+{
+  "name": "sehatwarga-video",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio video/remotion.jsx",
+    "render": "remotion render video/remotion.jsx Pembuka video/out/Pembuka.mp4",
+    "render:demo": "remotion render video/remotion.jsx DemonstrasiSehatWarga video/out/SehatWarga-Motion-Graphic.mp4 --codec=h264 --audio-codec=aac --concurrency=3"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.546",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.546"
+  }
+}

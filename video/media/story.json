@@ -1,0 +1,776 @@
+[
+  {
+    "key": "intro",
+    "duration": 13,
+    "title": "Satu kunjungan keluarga",
+    "label": "",
+    "value": "",
+    "focus": null,
+    "chapter": 0,
+    "role": "Warga",
+    "cues": [
+      [
+        0.32,
+        7.078,
+        "Kalau ingin mengajukan kunjungan untuk anggota keluarga, bagaimana kita tahu permohonannya sudah diproses?"
+      ],
+      [
+        7.558,
+        10.903,
+        "Yuk, kita ikuti satu keluarga dari awal."
+      ]
+    ]
+  },
+  {
+    "key": "home",
+    "duration": 8,
+    "title": "Beranda SehatWarga",
+    "label": "Portal layanan kesehatan",
+    "value": "Prototipe akademik",
+    "focus": null,
+    "chapter": 0,
+    "role": "Warga",
+    "cues": [
+      [
+        0.32,
+        7.584,
+        "Ini SehatWarga, prototipe akademik portal layanan kesehatan masyarakat. Kita mulai dari beranda, ya."
+      ]
+    ]
+  },
+  {
+    "key": "login",
+    "duration": 6,
+    "title": "Masuk ke portal",
+    "label": "Akun simulasi",
+    "value": "Warga Demo SehatWarga",
+    "focus": [
+      0.5,
+      0.46,
+      1.13
+    ],
+    "chapter": 1,
+    "role": "Warga",
+    "cues": [
+      [
+        0.32,
+        5.579,
+        "Sudah punya akun? Masuk dulu. Di sini, kita pakai data simulasi."
+      ]
+    ]
+  },
+  {
+    "key": "dashboard",
+    "duration": 10,
+    "title": "Membuka dasbor",
+    "label": "Kepesertaan",
+    "value": "Aktif",
+    "focus": null,
+    "chapter": 1,
+    "role": "Warga",
+    "cues": [
+      [
+        0.32,
+        4.047,
+        "Dari dasbor ini, kita bisa langsung mengajukan layanan."
+      ],
+      [
+        4.527,
+        9.588,
+        "Tapi sebentar, siapa yang mau berkunjung? Kita cek dulu kartu pesertanya."
+      ]
+    ]
+  },
+  {
+    "key": "card",
+    "duration": 11,
+    "title": "Memeriksa kartu digital",
+    "label": "Kartu peserta",
+    "value": "Kelas 2",
+    "focus": [
+      0.5,
+      0.38,
+      1.19
+    ],
+    "chapter": 1,
+    "role": "Warga",
+    "cues": [
+      [
+        0.32,
+        5.693,
+        "Ini kartu digital peserta utama. Kelihatan nomor peserta dan kelas duanya, ya?"
+      ],
+      [
+        6.173,
+        10.592,
+        "Nah, untuk melihat siapa saja yang terdaftar, buka menu keluarga."
+      ]
+    ]
+  },
+  {
+    "key": "family",
+    "duration": 14,
+    "title": "Memilih anggota keluarga",
+    "label": "Penerima layanan",
+    "value": "Anggota Demo Satu (Anak)",
+    "focus": [
+      0.49,
+      0.51,
+      1.13
+    ],
+    "chapter": 1,
+    "role": "Warga",
+    "cues": [
+      [
+        0.32,
+        5.873,
+        "Coba lihat baris kedua. Ada Anggota Demo Satu, anak dari peserta utama."
+      ],
+      [
+        6.353,
+        13.591,
+        "Di sebelah kanan tertulis aktif. Ingat nama ini, ya. Sebentar lagi kita pilih dia di formulir."
+      ]
+    ]
+  },
+  {
+    "key": "map",
+    "duration": 9,
+    "title": "Mencari fasilitas di peta",
+    "label": "Direktori",
+    "value": "Lamongan",
+    "focus": null,
+    "chapter": 2,
+    "role": "Warga",
+    "cues": [
+      [
+        0.32,
+        8.587,
+        "Mau cek lokasi dulu? Di peta, warga bisa melihat pilihan fasilitas. Ini contoh rute ke Klinik Gajah Mada."
+      ]
+    ]
+  },
+  {
+    "key": "facility",
+    "duration": 10,
+    "title": "Memeriksa tujuan kunjungan",
+    "label": "Fasilitas tujuan",
+    "value": "RS Simulasi SehatWarga",
+    "focus": [
+      0.42,
+      0.28,
+      1.13
+    ],
+    "chapter": 2,
+    "role": "Warga",
+    "cues": [
+      [
+        0.32,
+        5.873,
+        "Untuk kunjungan anak kali ini, tujuan kita Rumah Sakit Simulasi SehatWarga di Lamongan."
+      ],
+      [
+        6.353,
+        9.59,
+        "Sudah cocok? Yuk, lanjut ke formulir."
+      ]
+    ]
+  },
+  {
+    "key": "choose",
+    "duration": 11,
+    "title": "Mengganti penerima layanan",
+    "label": "Pada formulir",
+    "value": "Anggota keluarga",
+    "focus": null,
+    "chapter": 2,
+    "role": "Warga",
+    "cues": [
+      [
+        0.32,
+        5.916,
+        "Di sini, penerimanya masih peserta utama. Kita ganti ke anggota keluarga."
+      ],
+      [
+        6.396,
+        10.592,
+        "Nah, muncul pilihannya. Pilih Anggota Demo Satu."
+      ]
+    ]
+  },
+  {
+    "key": "form",
+    "duration": 8,
+    "title": "Mencocokkan data pengajuan",
+    "label": "Tujuan terpilih",
+    "value": "RS Simulasi SehatWarga",
+    "focus": [
+      0.5,
+      0.32,
+      1.25
+    ],
+    "chapter": 2,
+    "role": "Warga",
+    "cues": [
+      [
+        0.32,
+        4.058,
+        "Anaknya sudah benar, rumah sakitnya juga sudah cocok."
+      ],
+      [
+        4.538,
+        7.413,
+        "Sekarang kita pilih layanan spesialis."
+      ]
+    ]
+  },
+  {
+    "key": "date",
+    "duration": 8,
+    "title": "Memilih tanggal kunjungan",
+    "label": "Tanggal pilihan",
+    "value": "30 November 2026",
+    "focus": [
+      0.5,
+      0.37,
+      1.25
+    ],
+    "chapter": 2,
+    "role": "Warga",
+    "cues": [
+      [
+        0.32,
+        4.348,
+        "Kapan mau berkunjung? Kita pilih Senin, tiga puluh November."
+      ],
+      [
+        4.828,
+        7.599,
+        "Lihat, jadwal praktiknya muncul di bawah."
+      ]
+    ]
+  },
+  {
+    "key": "slot",
+    "duration": 11,
+    "title": "Memesan sesi pagi",
+    "label": "Poli Jantung",
+    "value": "08.00–12.00 WIB",
+    "focus": [
+      0.45,
+      0.58,
+      1.17
+    ],
+    "chapter": 2,
+    "role": "Warga",
+    "cues": [
+      [
+        0.32,
+        5.013,
+        "Kita ambil sesi pagi di Poli Jantung, jam delapan sampai dua belas."
+      ],
+      [
+        5.493,
+        10.59,
+        "Tulis keperluannya, kontrol keluarga. Lalu klik Kirim Pengajuan Layanan."
+      ]
+    ]
+  },
+  {
+    "key": "submitted",
+    "duration": 12,
+    "title": "Pengajuan sudah tercatat",
+    "label": "Menunggu verifikasi",
+    "value": "Antrean 001",
+    "focus": [
+      0.48,
+      0.23,
+      1.06
+    ],
+    "chapter": 2,
+    "role": "Warga",
+    "cues": [
+      [
+        0.32,
+        5.305,
+        "Sudah terkirim! Lihat, nomor antrean nol nol satu langsung muncul."
+      ],
+      [
+        5.785,
+        11.587,
+        "Apakah jadwalnya sudah pasti? Belum. Statusnya masih menunggu verifikasi."
+      ]
+    ]
+  },
+  {
+    "key": "bridge",
+    "duration": 7,
+    "title": "Nomor yang sama",
+    "label": "",
+    "value": "",
+    "focus": null,
+    "chapter": 3,
+    "role": "Warga",
+    "cues": [
+      [
+        0.32,
+        6.567,
+        "Sekarang, coba lihat dari meja petugas. Nomor pengajuannya tetap sama, kan?"
+      ]
+    ]
+  },
+  {
+    "key": "admin",
+    "duration": 7,
+    "title": "Membuka permohonan masuk",
+    "label": "Panel petugas",
+    "value": "Pengajuan layanan",
+    "focus": null,
+    "chapter": 3,
+    "role": "Petugas",
+    "cues": [
+      [
+        0.32,
+        3.314,
+        "Di akun petugas, saya buka Kelola Pengajuan Layanan."
+      ],
+      [
+        3.794,
+        5.675,
+        "Saya cari permohonan keluarga tadi."
+      ]
+    ]
+  },
+  {
+    "key": "review",
+    "duration": 9,
+    "title": "Memeriksa data pasien",
+    "label": "Pemohon dan pasien",
+    "value": "Dua peran berbeda",
+    "focus": [
+      0.52,
+      0.35,
+      1.13
+    ],
+    "chapter": 3,
+    "role": "Petugas",
+    "cues": [
+      [
+        0.32,
+        4.228,
+        "Yang mengajukan adalah orang tuanya. Yang akan datang adalah Anggota Demo Satu."
+      ],
+      [
+        4.708,
+        8.564,
+        "Saya cocokkan nama anak, fasilitas tujuan, dan jenis layanannya."
+      ]
+    ]
+  },
+  {
+    "key": "verifybtn",
+    "duration": 6,
+    "title": "Memverifikasi berkas",
+    "label": "Tindakan petugas",
+    "value": "Konfirmasi verifikasi",
+    "focus": [
+      0.38,
+      0.32,
+      1.23
+    ],
+    "chapter": 3,
+    "role": "Petugas",
+    "cues": [
+      [
+        0.32,
+        4.207,
+        "Berkasnya sudah sesuai. Sekarang saya klik konfirmasi verifikasi."
+      ]
+    ]
+  },
+  {
+    "key": "verified",
+    "duration": 7,
+    "title": "Verifikasi tercatat",
+    "label": "Status pengajuan",
+    "value": "Terverifikasi",
+    "focus": [
+      0.67,
+      0.27,
+      1.07
+    ],
+    "chapter": 3,
+    "role": "Petugas",
+    "cues": [
+      [
+        0.32,
+        6.006,
+        "Nah, statusnya terverifikasi. Di riwayat sebelah kanan, tindakan saya juga sudah tercatat."
+      ]
+    ]
+  },
+  {
+    "key": "scheduleform",
+    "duration": 9,
+    "title": "Menetapkan jam kunjungan",
+    "label": "Jam yang ditetapkan",
+    "value": "09.00 WIB",
+    "focus": [
+      0.43,
+      0.34,
+      1.22
+    ],
+    "chapter": 3,
+    "role": "Petugas",
+    "cues": [
+      [
+        0.32,
+        4.995,
+        "Untuk anak ini, saya tetapkan pukul sembilan pagi, masih dalam sesi Poli Jantung."
+      ],
+      [
+        5.475,
+        8.08,
+        "Saya simpan lewat tombol Tetapkan Jadwal Layanan."
+      ]
+    ]
+  },
+  {
+    "key": "scheduled",
+    "duration": 15,
+    "title": "Membaca hasil di akun warga",
+    "label": "Dijadwalkan",
+    "value": "30 November 2026\n09.00 WIB",
+    "focus": [
+      0.42,
+      0.5,
+      1.065
+    ],
+    "chapter": 3,
+    "role": "Warga",
+    "cues": [
+      [
+        0.32,
+        8.526,
+        "Yuk, kembali ke akun warga. Apa yang berubah? Lihat status di kanan atas. Sekarang tertulis dijadwalkan."
+      ],
+      [
+        9.006,
+        14.581,
+        "Ini jam pastinya. Tiga puluh November, pukul sembilan pagi, di Poli Jantung."
+      ]
+    ]
+  },
+  {
+    "key": "history",
+    "duration": 8,
+    "title": "Menelusuri riwayat",
+    "label": "Riwayat status",
+    "value": "Dibuat → Diverifikasi → Dijadwalkan",
+    "focus": [
+      0.77,
+      0.29,
+      1.21
+    ],
+    "chapter": 3,
+    "role": "Warga",
+    "cues": [
+      [
+        0.32,
+        7.57,
+        "Kalau ingin tahu urutannya, lihat riwayat ini. Permohonan dibuat, diverifikasi, lalu dijadwalkan."
+      ]
+    ]
+  },
+  {
+    "key": "bills",
+    "duration": 13,
+    "title": "Memilih satu tagihan",
+    "label": "Belum lunas",
+    "value": "Desember 2026",
+    "focus": [
+      0.48,
+      0.72,
+      1.08
+    ],
+    "chapter": 4,
+    "role": "Warga",
+    "cues": [
+      [
+        0.32,
+        5.907,
+        "Sekarang, kita cek iuran keluarga. Coba cari baris Desember dua ribu dua puluh enam."
+      ],
+      [
+        6.387,
+        12.592,
+        "Ketemu? Nominalnya seratus ribu rupiah dan statusnya belum lunas. Kita pilih tagihan itu."
+      ]
+    ]
+  },
+  {
+    "key": "pay",
+    "duration": 11,
+    "title": "Mengonfirmasi pembayaran",
+    "label": "Transfer simulasi",
+    "value": "Rp100.000",
+    "focus": [
+      0.5,
+      0.52,
+      1.18
+    ],
+    "chapter": 4,
+    "role": "Warga",
+    "cues": [
+      [
+        0.32,
+        6.425,
+        "Nominalnya sudah pas. Pilih simulasi transfer bank, lalu centang persetujuan."
+      ],
+      [
+        6.905,
+        10.162,
+        "Kalau sudah siap, klik konfirmasi pembayaran."
+      ]
+    ]
+  },
+  {
+    "key": "receipt",
+    "duration": 13,
+    "title": "Membaca kuitansi",
+    "label": "Lunas (simulasi)",
+    "value": "SWP-20261124-REBZCUYR",
+    "focus": [
+      0.5,
+      0.57,
+      1.24
+    ],
+    "chapter": 4,
+    "role": "Warga",
+    "cues": [
+      [
+        0.32,
+        4.948,
+        "Lunas! Nomor bukti ada persis di bawah judul kuitansi."
+      ],
+      [
+        5.428,
+        11.467,
+        "Misalnya nanti kita ingin mengecek iuran Desember ini lagi, tinggal buka riwayat pembayaran."
+      ]
+    ]
+  },
+  {
+    "key": "question",
+    "duration": 13,
+    "title": "Mengirim pengaduan",
+    "label": "Pertanyaan warga",
+    "value": "Di mana saya dapat melihat periode pada kuitansi pembayaran?",
+    "focus": null,
+    "chapter": 4,
+    "role": "Warga",
+    "cues": [
+      [
+        0.32,
+        6.561,
+        "Tapi, di bagian mana periode iurannya tertulis? Yuk, tanyakan langsung lewat Pengaduan."
+      ],
+      [
+        7.04,
+        12.585,
+        "Kita ketik, “Di mana saya dapat melihat periode pada kuitansi pembayaran?” Lalu kirim."
+      ]
+    ]
+  },
+  {
+    "key": "ticket",
+    "duration": 6,
+    "title": "Membuka tiket warga",
+    "label": "Topik pengaduan",
+    "value": "Konfirmasi periode iuran",
+    "focus": [
+      0.61,
+      0.41,
+      1.08
+    ],
+    "chapter": 4,
+    "role": "Petugas",
+    "cues": [
+      [
+        0.32,
+        5.398,
+        "Ada pertanyaan baru tentang periode iuran. Saya buka tiketnya, lalu pilih Mulai Proses."
+      ]
+    ]
+  },
+  {
+    "key": "respond",
+    "duration": 8,
+    "title": "Menjawab pengaduan",
+    "label": "Tindakan petugas",
+    "value": "Kirim penyelesaian",
+    "focus": [
+      0.48,
+      0.44,
+      1.09
+    ],
+    "chapter": 4,
+    "role": "Petugas",
+    "cues": [
+      [
+        0.32,
+        6.45,
+        "Saya tuliskan cara menemukan periodenya di kuitansi. Setelah jawabannya lengkap, saya selesaikan tiket ini."
+      ]
+    ]
+  },
+  {
+    "key": "reply",
+    "duration": 13,
+    "title": "Menerima jawaban",
+    "label": "Tanggapan petugas",
+    "value": "Buka menu Pembayaran, pilih transaksi, lalu lihat periode iuran pada kuitansi.",
+    "focus": [
+      0.5,
+      0.39,
+      1.24
+    ],
+    "chapter": 4,
+    "role": "Warga",
+    "cues": [
+      [
+        0.32,
+        6.564,
+        "Jawabannya sudah sampai. Buka menu Pembayaran, pilih transaksinya, lalu lihat kuitansi."
+      ],
+      [
+        7.044,
+        12.588,
+        "Di bagian Data Transaksi, ada kolom Periode Iuran. Di situlah Desember tercantum."
+      ]
+    ]
+  },
+  {
+    "key": "ask",
+    "duration": 11,
+    "title": "Bertanya kepada asisten",
+    "label": "Pertanyaan warga",
+    "value": "Bagaimana cara mengajukan layanan?",
+    "focus": null,
+    "chapter": 5,
+    "role": "Warga",
+    "cues": [
+      [
+        0.32,
+        4.784,
+        "Kalau lupa caranya mengajukan kunjungan, siapa yang bisa membantu?"
+      ],
+      [
+        5.264,
+        10.288,
+        "Kita tanya Asisten SehatWarga. “Bagaimana cara mengajukan layanan?”"
+      ]
+    ]
+  },
+  {
+    "key": "answer",
+    "duration": 15,
+    "title": "Membaca panduan asisten",
+    "label": "Langkah berikutnya",
+    "value": "Pilih fasilitas kesehatan aktif.",
+    "focus": [
+      0.51,
+      0.4,
+      1.3
+    ],
+    "chapter": 5,
+    "role": "Warga",
+    "cues": [
+      [
+        0.32,
+        7.088,
+        "Coba baca langkah kelima. Setelah memilih anggota keluarga yang aktif, pilih fasilitas kesehatan aktif."
+      ],
+      [
+        7.568,
+        14.588,
+        "Berikutnya, tentukan jenis layanan dan tanggal. Setelah dikirim, pantau pengajuannya dari menu Layanan."
+      ]
+    ]
+  },
+  {
+    "key": "notices",
+    "duration": 11,
+    "title": "Membuka notifikasi akun",
+    "label": "Pembaruan akun",
+    "value": "Pengaduan selesai",
+    "focus": [
+      0.3,
+      0.59,
+      1.18
+    ],
+    "chapter": 5,
+    "role": "Warga",
+    "cues": [
+      [
+        0.32,
+        4.34,
+        "Perlu mengecek jawaban petugas tadi? Buka notifikasi."
+      ],
+      [
+        4.82,
+        10.588,
+        "Di sini ada pemberitahuan pengaduan selesai. Pilih pemberitahuannya untuk melihat detail."
+      ]
+    ]
+  },
+  {
+    "key": "tech",
+    "duration": 18,
+    "title": "Di balik verifikasi",
+    "label": "",
+    "value": "",
+    "focus": null,
+    "chapter": 6,
+    "role": "Warga",
+    "cues": [
+      [
+        0.32,
+        6.64,
+        "Bagaimana jadwal tadi bisa sampai ke akun warga? Formulir mengirim pengajuan ke modul warga di Flask."
+      ],
+      [
+        7.12,
+        12.684,
+        "Saat petugas memverifikasi, modul petugas menyimpan perubahan lewat SQLAlchemy."
+      ],
+      [
+        13.164,
+        17.6,
+        "Warga membuka detailnya lagi, dan Jinja menampilkan jadwal terbaru."
+      ]
+    ]
+  },
+  {
+    "key": "end",
+    "duration": 16,
+    "title": "Kunjungan sudah dijadwalkan",
+    "label": "",
+    "value": "",
+    "focus": null,
+    "chapter": 6,
+    "role": "Warga",
+    "cues": [
+      [
+        0.32,
+        5.955,
+        "Jadi, sudah diproses atau belum? Sekarang jawabannya terlihat di detail pengajuan."
+      ],
+      [
+        6.435,
+        15.594,
+        "Antrean nol nol satu. Poli Jantung, tiga puluh November, jam sembilan pagi. Sampai di sini perjalanan kita. Terima kasih!"
+      ]
+    ]
+  }
+]

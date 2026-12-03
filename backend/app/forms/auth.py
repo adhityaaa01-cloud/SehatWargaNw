@@ -11,6 +11,11 @@ from wtforms.validators import (
 
 
 class RegisterForm(FlaskForm):
+    nik = StringField("NIK simulasi", validators=[DataRequired(message="NIK simulasi wajib diisi.")])
+    birthplace = StringField("Tempat lahir", validators=[DataRequired(), Length(max=100)],
+                             filters=[lambda value: value.strip() if value else value])
+    domicile = StringField("Kota/kabupaten domisili", validators=[DataRequired(), Length(max=100)],
+                           filters=[lambda value: value.strip() if value else value])
     name = StringField(
         "Nama Lengkap",
         validators=[

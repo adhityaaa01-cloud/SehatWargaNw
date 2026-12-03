@@ -16,7 +16,6 @@ from app.services.contribution_service import SIMULATED_RATES
 from app.services.payment_service import VALID_PAYMENT_METHODS
 from app.services.service_request_service import VALID_STATUSES
 from app.services.participant_service import register_citizen
-from app.models.health_facility import HealthFacility
 
 
 def classification(intent='GREETING', **changes):
@@ -146,8 +145,11 @@ class AdapterSafetyTest(unittest.TestCase):
             self.assertEqual(self.post({'message':'fasilitas terdekat','user_location':location}).status_code,400)
 
     def test_coordinates_zero_are_valid(self):
-        data,status=process_assistant_chat('fasilitas terdekat',{'latitude':0,'longitude':0})
-        self.assertEqual(status,200);self.assertFalse(data['requires_location'])
+        with patch('app.services.mapbox_service.search', return_value={'facilities': []}) as search:
+            data, status = process_assistant_chat('fasilitas terdekat', {'latitude': 0, 'longitude': 0})
+        self.assertEqual(status, 200)
+        self.assertFalse(data['requires_location'])
+        search.assert_called_once_with(lat=0, lng=0, facility_type='')
 
     def test_account_summary_requires_login(self):
         response=self.post({'message':'ringkasan kepesertaan saya'})
@@ -168,13 +170,22 @@ class AdapterSafetyTest(unittest.TestCase):
         with self.client.session_transaction() as session:session['_user_id']=str(u.id);session['_fresh']=True
         self.assertEqual(self.post({'message':'ringkasan kepesertaan saya'}).status_code,403)
 
-    def test_facility_results_only_database(self):
-        f=HealthFacility(facility_code='UNIT-FAC',name='Fixture Facility',facility_type='CLINIC',city='Lamongan',is_active=True)
-        db.session.add(f);db.session.commit()
+    def test_facility_results_use_mapbox_without_gemini(self):
+        facility = {'id': 'mapbox-fixture', 'name': 'Fixture Facility', 'city': 'Lamongan',
+                    'lat': -7.12, 'lng': 112.41, 'type_label': 'medical_clinic'}
         self.app.config.update(AI_PROVIDER='gemini',AI_API_KEY='test',AI_MODEL='model')
-        with patch.object(GeminiAIProvider,'_request',return_value=classification('FACILITY_SEARCH',city='Lamongan',facility_type='CLINIC')):
-            data,status=process_assistant_chat('Cari klinik di Lamongan')
-        self.assertEqual(status,200);self.assertEqual([x['id'] for x in data['facilities']],[f.id]);self.assertIsNone(data['facilities'][0]['latitude'])
+        with (
+            patch.object(GeminiAIProvider, '_request') as gemini,
+            patch('app.services.mapbox_service.search', return_value={'facilities': [facility]}) as search,
+        ):
+            data, status = process_assistant_chat('Cari klinik di Lamongan')
+        self.assertEqual(status, 200)
+        self.assertEqual(len(data['facilities']), 1)
+        self.assertEqual(data['facilities'][0]['id'], facility['id'])
+        self.assertEqual(data['facilities'][0]['latitude'], facility['lat'])
+        self.assertEqual(data['facilities'][0]['longitude'], facility['lng'])
+        search.assert_called_once_with(query='', city='Lamongan', facility_type='CLINIC')
+        gemini.assert_not_called()
 
     def test_gemini_history_is_bounded_and_app_context_excluded(self):
         provider = GeminiAIProvider('test', 'model')

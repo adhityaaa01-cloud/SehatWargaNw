@@ -76,7 +76,7 @@ function initFacilityListMap(mapId,facilitiesData) {
     },()=>{button.disabled=false;button.textContent='Gunakan Lokasi Saya';status('Lokasi tidak dapat diakses. Anda tetap dapat mencari fasilitas secara manual.','warning');},{timeout:10000,enableHighAccuracy:false,maximumAge:0});
   });
 }
-function initFacilityDetailMap(mapId,facility) {
+function initFacilityDetailMap(mapId,facility,origin=null) {
   const element=document.getElementById(mapId);if(!element)return;
   if(element.dataset.facilityMapInitialized) return;
   element.dataset.facilityMapInitialized='true';
@@ -84,10 +84,11 @@ function initFacilityDetailMap(mapId,facility) {
   const locate=facilityNode('button','Lihat rute dari lokasi saya','btn btn-primary');locate.type='button';element.after(locate);
   const feedback=facilityNode('p','','small muted');feedback.setAttribute('role','status');locate.after(feedback);
   const router=createFacilityRouter(element.parentElement,()=>locate.click());
+  if(origin) {router.setOrigin(origin);router.select(facility);}
   locate.addEventListener('click',()=>{
     if(!navigator.geolocation){feedback.textContent='Lokasi perangkat tidak tersedia.';return;}
     locate.disabled=true;feedback.textContent='Meminta lokasi GPS…';
-    navigator.geolocation.getCurrentPosition(position=>{locate.disabled=false;feedback.textContent='';router.setOrigin(position.coords);router.select(facility);},()=>{locate.disabled=false;feedback.textContent='Lokasi tidak dapat diakses. Izinkan GPS lalu coba lagi.';},{timeout:10000,maximumAge:0});
+    navigator.geolocation.getCurrentPosition(position=>{locate.disabled=false;feedback.textContent='';router.select(facility);router.setOrigin(position.coords);},()=>{locate.disabled=false;feedback.textContent='Lokasi tidak dapat diakses. Izinkan GPS lalu coba lagi.';},{timeout:10000,maximumAge:0});
   });
   window.SehatWarga.whenNearViewport(element,async()=>{
     try {await window.SehatWarga.loadMapLibrary();} catch { /* Existing unavailable-map response below. */ }

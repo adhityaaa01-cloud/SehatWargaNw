@@ -13,6 +13,20 @@ def preview_app():
     result=app.test_cli_runner().invoke(args=['seed-demo','--admin-password=AdminDemo123!','--citizen-password=WargaDemo123!'])
     if result.exit_code:
         raise RuntimeError('Unable to seed disposable preview')
+    from datetime import time
+    from app.extensions import db
+    from app.models import HealthFacility, ClinicSession
+    with app.app_context():
+        facility = HealthFacility(name="RS Simulasi SehatWarga", facility_code="DEMO-POLI",
+                                  facility_type="HOSPITAL", city="Lamongan")
+        db.session.add(facility)
+        db.session.flush()
+        for weekday in range(5):
+            for start, end in ((8, 12), (18, 21)):
+                db.session.add(ClinicSession(facility_id=facility.id, clinic="Poli Jantung (simulasi)",
+                                             service_type="SPECIALIST", weekday=weekday,
+                                             opens=time(start), closes=time(end)))
+        db.session.commit()
     return app
 
 

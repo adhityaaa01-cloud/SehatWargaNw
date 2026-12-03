@@ -12,6 +12,10 @@
         <h1 class="text-3xl text-primary font-bold mb-1">
           Pengajuan <span class="mono">{{ req.request_number }}</span>
         </h1>
+        {% if req.queue_ticket %}
+          {% set ticket = req.queue_ticket %}
+          <p><strong>Nomor antrean {{ "%03d"|format(ticket.number) }}</strong> · {{ ticket.session.clinic }} · {{ ticket.visit_date.strftime('%d/%m/%Y') }} · {{ ticket.session.opens.strftime('%H:%M') }}–{{ ticket.session.closes.strftime('%H:%M') }} WIB{% if req.status in ['REJECTED','CANCELLED'] %} · Tidak berlaku{% endif %}</p>
+        {% endif %}
         <div class="text-sm text-muted">
           Diajukan pada {{ req.created_at.strftime('%d %B %Y pukul %H:%M') if req.created_at else '-' }}
         </div>
@@ -95,7 +99,7 @@
           <div>
             <div class="text-xs text-muted font-medium">Rencana / Jadwal Layanan</div>
             <div class="font-bold text-accent text-lg mt-2px">
-              {{ req.scheduled_date.strftime('%d %B %Y') if req.scheduled_date else '-' }}
+              {{ req.scheduled_date.strftime('%d %B %Y') if req.scheduled_date else '-' }}{% if req.scheduled_time %} · {{ req.scheduled_time.strftime('%H:%M') }} WIB{% endif %}
             </div>
             <div class="text-xs text-muted mt-2px">
               {% if req.status == 'SCHEDULED' or req.status == 'COMPLETED' %}

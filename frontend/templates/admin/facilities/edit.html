@@ -91,6 +91,7 @@
         <a href="{{ url_for('admin.facilities_list') }}" class="btn btn-outline-primary">Batal</a>
       </div>
     </form>
+    <a class="btn btn-outline-primary" href="{{ url_for('admin.facility_sessions', facility_id=facility.id) }}">Kelola jadwal poli dan antrean</a>
   </div>
 </div>
 {% endblock %}

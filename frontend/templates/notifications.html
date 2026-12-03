@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Notifikasi · SehatWarga{% endblock %}
+{% block content %}
+<div class="container page-container notification-center">
+  <h1>Notifikasi</h1>
+  <form class="stat-card" method="post" action="{{ url_for('notifications.popup_preference') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <p>Pop-up pesan <strong>{{ 'aktif' if current_user.popup_enabled else 'nonaktif' }}</strong></p>
+    <button class="btn btn-outline-primary" name="enabled" value="{{ '0' if current_user.popup_enabled else '1' }}">
+      {{ 'Matikan pop-up' if current_user.popup_enabled else 'Aktifkan pop-up' }}
+    </button>
+  </form>
+  {% if current_user.role == 'admin' %}
+  <details class="stat-card" {% if recipient %}open{% endif %}><summary>Kirim pengumuman atau pengingat admin</summary>
+    <form method="post" action="{{ url_for('notifications.announce') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label>Penerima<select class="form-control" name="audience"><option value="individual">Satu warga</option><option value="citizen">Semua warga</option><option value="admin">Tim admin</option></select></label>
+      <a href="{{ url_for('admin.accounts') }}">Cari akun warga</a>
+      <label>ID pengguna (untuk satu warga)<input class="form-control" name="user_id" value="{{ recipient.id if recipient else '' }}" inputmode="numeric" pattern="[0-9]+" maxlength="10"></label>
+      <label>Email penerima (untuk satu warga)<input class="form-control" type="email" name="email" value="{{ recipient.email if recipient else '' }}"></label>
+      <label>Judul<input class="form-control" name="title" maxlength="120" required></label>
+      <label>Pesan<textarea class="form-control" name="body" maxlength="2000" required></textarea></label>
+      <label>Kategori<select class="form-control" name="category">{% for value in categories %}<option>{{ value }}</option>{% endfor %}</select></label>
+      <label>Prioritas<select class="form-control" name="priority">{% for value in priorities %}<option {% if value == 'Standar' %}selected{% endif %}>{{ value }}</option>{% endfor %}</select></label>
+      <label>Mulai (WIB, kosongkan untuk sekarang)<input class="form-control" type="datetime-local" name="start"></label>
+      <label>Berakhir (WIB, opsional)<input class="form-control" type="datetime-local" name="end"></label>
+      <button class="btn btn-primary">Kirim pengumuman</button>
+    </form>
+  </details>
+  {% else %}
+  <details class="stat-card"><summary>Preferensi notifikasi</summary>
+    <form method="post" action="{{ url_for('notifications.promo') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label><input type="checkbox" name="enabled" {% if current_user.promo_since %}checked{% endif %}> Terima promo</label>
+      <button class="btn btn-outline-primary">Simpan preferensi</button>
+    </form>
+  </details>
+  {% endif %}
+  <section aria-label="Kotak masuk">
+    {% for item in entries %}
+    <article class="stat-card">
+      <small>{{ item.category }} · {{ item.priority }} · {{ 'Sudah dibaca' if item.read else 'Belum dibaca' }}</small>
+      <h2>{{ item.title }}</h2>
+      <time>{{ item.at|wib_datetime }}</time>
+      {% if item.body %}<p>{{ item.body }}</p>{% endif %}
+      {% if item.link or not item.read %}
+      <form action="{{ url_for('notifications.read', key=item.key) }}" method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="btn btn-outline-primary">{{ 'Lihat detail' if item.link else 'Tandai dibaca' }}</button>
+      </form>
+      {% endif %}
+      {% if item.payment_id %}
+      <form action="{{ url_for('notifications.review', payment_id=item.payment_id) }}" method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="btn btn-primary">Selesai diperiksa</button>
+      </form>
+      {% endif %}
+    </article>
+    {% else %}<p>Belum ada notifikasi.</p>{% endfor %}
+  </section>
+</div>
+{% endblock %}

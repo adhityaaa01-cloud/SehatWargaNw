@@ -1,0 +1,234 @@
+[
+  {
+    "id": "pagi",
+    "title": "Pagi yang pelan",
+    "seconds": 15,
+    "visual": "Ruang tamu. Budi memegang kepala, melirik jam, menghela napas, lalu meraih HP.",
+    "cues": [
+      [
+        "Pagi itu, Budi masih meringkuk di sofa.",
+        1.0
+      ],
+      [
+        "Badannya terasa kurang enak, dan kepalanya berat.",
+        0.75
+      ],
+      [
+        "Ia melirik jam, lalu meraih ponselnya pelan-pelan.",
+        0.85
+      ],
+      [
+        "Budi menarik napas. Dari mana ia harus mulai?",
+        0.85
+      ]
+    ]
+  },
+  {
+    "id": "bingung",
+    "title": "Sebelum berangkat",
+    "seconds": 15,
+    "visual": "Budi mengangkat bahu. Bayangannya berganti antara simpang jalan, fasilitas, dan ruang tunggu.",
+    "cues": [
+      [
+        "Yang dekat rumah ada di mana, ya?",
+        0.9
+      ],
+      [
+        "Apa saja yang perlu disiapkan sebelum berangkat?",
+        0.65
+      ],
+      [
+        "Budi teringat kursi ruang tunggu yang pernah didudukinya lama sekali.",
+        0.85
+      ],
+      [
+        "Kali ini, ia ingin punya rencana dulu.",
+        0.7
+      ]
+    ]
+  },
+  {
+    "id": "portal",
+    "title": "Budi membuka SehatWarga",
+    "seconds": 13,
+    "visual": "Laptop terbuka. Logo aktual diikuti tangkapan beranda desktop.",
+    "cues": [
+      [
+        "Budi membuka laptop. Di situlah ia menemukan SehatWarga.",
+        0.8
+      ],
+      [
+        "Di portal ini, ia bisa mencari fasilitas kesehatan",
+        0.13
+      ],
+      [
+        "dan menyiapkan urusan administrasinya dalam satu tempat.",
+        0.65
+      ]
+    ]
+  },
+  {
+    "id": "fasilitas",
+    "title": "Mencari fasilitas kesehatan",
+    "seconds": 19,
+    "visual": "Direktori desktop, filter, penanda peta, dan detail fasilitas. Budi menimbang pilihannya.",
+    "cues": [
+      [
+        "Pertama, Budi membuka direktori fasilitas.",
+        0.55
+      ],
+      [
+        "Ia bisa mencari nama atau wilayah, lalu menyaring rumah sakit, puskesmas, atau klinik.",
+        0.65
+      ],
+      [
+        "Peta membantunya melihat pilihan. Dengan izin lokasi, ia juga bisa mencari di sekitarnya.",
+        0.65
+      ],
+      [
+        "Budi membuka detail untuk memeriksa alamat tujuan.",
+        0.6
+      ]
+    ]
+  },
+  {
+    "id": "akun",
+    "title": "Akun dan kepesertaan",
+    "seconds": 16,
+    "visual": "Masuk, dasbor warga, profil peserta, kartu digital, dan keluarga.",
+    "cues": [
+      [
+        "Sesudah menentukan tujuan, Budi masuk ke akun warga.",
+        0.55
+      ],
+      [
+        "Di dasbor, ia melihat ringkasan, lalu membuka profil dan kartu peserta digital.",
+        0.65
+      ],
+      [
+        "Data keluarga juga bisa ia kelola di sini, kalau suatu hari ia perlu membantu mereka.",
+        0.65
+      ]
+    ]
+  },
+  {
+    "id": "pengajuan",
+    "title": "Mengajukan layanan",
+    "seconds": 18,
+    "visual": "Pilih diri sendiri dan fasilitas, isi jenis dan tanggal, tinjau lalu kirim. Nomor pengajuan tampil.",
+    "cues": [
+      [
+        "Untuk kunjungan ini, Budi memilih dirinya sendiri sebagai penerima.",
+        0.55
+      ],
+      [
+        "Ia mengisi fasilitas tujuan, jenis layanan, dan rencana tanggal kunjungan.",
+        0.55
+      ],
+      [
+        "Budi membaca ulang isinya. Sudah pas. Ia pun menekan tombol kirim.",
+        0.65
+      ],
+      [
+        "Nomor pengajuannya muncul di layar.",
+        0.65
+      ]
+    ]
+  },
+  {
+    "id": "status",
+    "title": "Dari meja petugas",
+    "seconds": 18,
+    "visual": "Petugas bekerja, membuka dasbor, memeriksa dan menjadwalkan. Budi membuka riwayat warga.",
+    "cues": [
+      [
+        "Di meja petugas, pengajuan Budi masuk ke daftar yang perlu diperiksa.",
+        0.55
+      ],
+      [
+        "Petugas membuka pengajuannya, memeriksa data, lalu menetapkan jadwal simulasi.",
+        0.65
+      ],
+      [
+        "Ketika membuka riwayat, Budi melihat statusnya sudah berubah.",
+        0.55
+      ],
+      [
+        "Jadwalnya bisa ia buka lagi kapan perlu.",
+        0.65
+      ]
+    ]
+  },
+  {
+    "id": "administrasi",
+    "title": "Iuran dan pengaduan",
+    "seconds": 18,
+    "visual": "Tagihan, metode pembayaran simulasi, kuitansi, lalu tiket dan tanggapan pengaduan.",
+    "cues": [
+      [
+        "Sambil mengecek akunnya, Budi mampir ke menu Iuran untuk melihat tagihan.",
+        0.55
+      ],
+      [
+        "Di prototipe ini, pembayaran disimulasikan. Bukti bayarnya bisa dibuka kembali.",
+        0.6
+      ],
+      [
+        "Kalau ada kendala administrasi, Budi juga bisa mengirim pengaduan",
+        0.12
+      ],
+      [
+        "dan melihat tanggapan petugas dari tiket yang sama.",
+        0.6
+      ]
+    ]
+  },
+  {
+    "id": "asisten",
+    "title": "Bertanya kepada Asisten",
+    "seconds": 23,
+    "visual": "Dua pertanyaan navigasi, jawaban asisten lokal, dan percakapan yang dibuka kembali dari riwayat akun.",
+    "cues": [
+      [
+        "Ada satu hal lagi yang ingin Budi pastikan. Letak riwayat iurannya, di mana, ya?",
+        0.55
+      ],
+      [
+        "Asisten SehatWarga menunjukkan menu yang perlu dibuka.",
+        0.6
+      ],
+      [
+        "Budi pun bertanya, kalau pengajuannya sudah dikirim, ia harus membuka apa?",
+        0.55
+      ],
+      [
+        "Asisten mengarahkannya ke Riwayat Layanan.",
+        0.55
+      ],
+      [
+        "Percakapan itu tersimpan di akun Budi, jadi ia bisa membukanya lagi.",
+        0.65
+      ]
+    ]
+  },
+  {
+    "id": "berangkat",
+    "title": "Budi siap berangkat",
+    "seconds": 15,
+    "visual": "Budi menutup laptop, menyandang tas, lalu berjalan melewati lingkungan rumah. Logo dan keterangan prototipe.",
+    "cues": [
+      [
+        "Budi menutup laptop dan menyandang tasnya.",
+        0.8
+      ],
+      [
+        "Sekarang ia tahu ke mana harus pergi, dan di mana memeriksa pengajuannya.",
+        0.6
+      ],
+      [
+        "Ia tersenyum kecil. Pagi itu, ia akhirnya tahu harus mulai dari mana.",
+        0.9
+      ]
+    ]
+  }
+]

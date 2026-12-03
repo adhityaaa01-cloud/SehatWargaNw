@@ -3,6 +3,7 @@ import string
 from datetime import datetime, timezone, date
 from sqlalchemy import select
 from app.extensions import db
+from app.services.clinic_queue import assign_number, booking_session, reschedule_ticket
 from app.models.service_request import ServiceRequest
 from app.models.service_history import ServiceHistory
 from app.models.health_facility import HealthFacility
@@ -73,6 +74,7 @@ def create_service_request(
     beneficiary_type: str,
     family_member_id: int = None,
     user_id: int = None,
+    clinic_session_id: int = None,
 ) -> ServiceRequest:
     """
     Creates a new service request and initial audit history atomically.
@@ -125,6 +127,8 @@ def create_service_request(
     if cleaned_summary and len(cleaned_summary) < 5:
         raise ValueError("Keperluan layanan minimal 5 karakter.")
 
+    slot = booking_session(facility.id, service_type, scheduled_date, clinic_session_id)
+
     # Generate request number
     req_number = generate_request_number()
 
@@ -141,6 +145,9 @@ def create_service_request(
         )
         db.session.add(service_req)
         db.session.flush()  # Populates service_req.id
+
+        if slot:
+            assign_number(service_req, slot, scheduled_date)
 
         # Initial history record
         history = ServiceHistory(
@@ -164,6 +171,7 @@ def transition_service_request_status(
     user_id: int,
     note: str,
     new_scheduled_date: date = None,
+    new_scheduled_time=None,
 ) -> ServiceRequest:
     """
     Transitions the status of a ServiceRequest and logs a ServiceHistory record atomically.
@@ -173,7 +181,8 @@ def transition_service_request_status(
 
     # Validate transition
     allowed = ALLOWED_TRANSITIONS.get(current_status, [])
-    if target_status not in allowed:
+    rescheduling = current_status == target_status == "SCHEDULED" and new_scheduled_date is not None
+    if target_status not in allowed and not rescheduling:
         raise ValueError(
             f"Perubahan status dari '{current_status}' ke '{target_status}' tidak diizinkan."
         )
@@ -189,6 +198,13 @@ def transition_service_request_status(
     if new_scheduled_date is not None:
         if new_scheduled_date < date.today():
             raise ValueError("Jadwal layanan baru tidak boleh di masa lalu.")
+        if new_scheduled_time:
+            from zoneinfo import ZoneInfo
+            local_now = datetime.now(ZoneInfo("Asia/Jakarta")).replace(tzinfo=None)
+            if datetime.combine(new_scheduled_date, new_scheduled_time) <= local_now:
+                raise ValueError("Jam kunjungan harus di masa mendatang.")
+        reschedule_ticket(service_request, new_scheduled_date, new_scheduled_time)
+        service_request.scheduled_time = new_scheduled_time
         service_request.scheduled_date = new_scheduled_date
 
     try:

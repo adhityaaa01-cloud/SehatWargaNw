@@ -283,13 +283,14 @@ class Stage4TestCase(unittest.TestCase):
         res = self.client.get("/facilities")
         self.assertEqual(res.status_code, 200)
         html = res.get_data(as_text=True)
-        self.assertIn("Klinik Uji Aktif", html)
+        self.assertIn("Pencarian fasilitas Mapbox belum tersedia", html)
+        self.assertNotIn("Klinik Uji Aktif", html)
         self.assertNotIn("Klinik Uji Nonaktif", html)
 
         # Filter by search
         res_search = self.client.get("/facilities?search=TEST-FAC-ACT1")
         self.assertEqual(res_search.status_code, 200)
-        self.assertIn("Klinik Uji Aktif", res_search.get_data(as_text=True))
+        self.assertIn("Pencarian fasilitas Mapbox belum tersedia", res_search.get_data(as_text=True))
 
         # Filter by invalid type should not produce 500
         res_inv = self.client.get("/facilities?facility_type=INVALID_TYPE")

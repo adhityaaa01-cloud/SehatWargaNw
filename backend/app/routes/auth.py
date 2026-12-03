@@ -38,6 +38,7 @@ def register():
                 birth_date=form.birth_date.data,
                 gender=form.gender.data,
                 service_class=form.service_class.data,
+                nik=form.nik.data, birthplace=form.birthplace.data, domicile=form.domicile.data,
             )
             flash("Registrasi berhasil! Silakan masuk menggunakan akun Anda.", "success")
             return redirect(url_for("auth.login"))

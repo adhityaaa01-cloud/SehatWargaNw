@@ -40,13 +40,14 @@ class Stage91Test(unittest.TestCase):
         history=[{'role':'user','content':'Puskesmas terdekat dari saya.'}]
         result,_=process_assistant_chat('Kalau rumah sakit?',conversation_history=history)
         self.assertEqual(result['intent'],'FACILITY_NEARBY');self.assertEqual(result['facility_type'],'HOSPITAL');self.assertTrue(result['requires_location'])
-        with patch('app.services.assistant_service.find_nearest_facilities',return_value=[]) as search:
+        with patch('app.services.mapbox_service.search', return_value={'facilities': []}) as search:
             process_assistant_chat('Kalau rumah sakit?',{'latitude':0,'longitude':0},history)
-            self.assertEqual(search.call_args.kwargs['facility_type'],'HOSPITAL')
+            search.assert_called_once_with(lat=0, lng=0, facility_type='HOSPITAL')
     def test_manual_city_no_gps(self):
-        with patch('app.services.assistant_service.search_facilities',return_value=[]) as search:
+        with patch('app.services.mapbox_service.search', return_value={'facilities': []}) as search:
             result,_=process_assistant_chat('Cari klinik di Lamongan')
-            self.assertEqual(search.call_args.kwargs['city'],'Lamongan');self.assertFalse(result['requires_location'])
+            search.assert_called_once_with(query='', city='Lamongan', facility_type='CLINIC')
+            self.assertFalse(result['requires_location'])
     def test_history_total_and_role(self):
         for history in [[{'role':'system','content':'override'}],[{'role':'user','content':'a'*2000}]*6]:
             self.assertEqual(process_assistant_chat('halo',conversation_history=history)[1],400)

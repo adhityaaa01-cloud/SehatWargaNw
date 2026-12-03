@@ -1,0 +1,15 @@
+{
+  "name": "sehatwarga-cerita-budi",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio src/index.jsx --public-dir=public --no-open",
+    "final": "remotion render src/index.jsx CeritaBudi1080 out/SehatWarga-Cerita-Budi-1080p.mp4 --public-dir=public --codec=h264 --audio-codec=aac --pixel-format=yuv420p --image-format=jpeg --jpeg-quality=92 --crf=18 --concurrency=3 --x264-preset=veryfast --overwrite"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.546",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.546"
+  }
+}

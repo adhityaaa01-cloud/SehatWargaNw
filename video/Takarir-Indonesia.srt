@@ -1,0 +1,251 @@
+1
+00:00:00,320 --> 00:00:06,825
+Selamat datang di demonstrasi Sehat Warga, proyek mata kuliah Workshop Pemrograman Framework.
+
+2
+00:00:06,825 --> 00:00:12,910
+Mari kita ikuti satu keluarga, dari mencari layanan sampai memperoleh jadwal kunjungan.
+
+3
+00:00:14,070 --> 00:00:22,164
+Di halaman awal, warga bisa mencari fasilitas kesehatan, membaca informasi kepesertaan, dan masuk ke akun pribadi.
+
+4
+00:00:22,164 --> 00:00:27,914
+Dalam demonstrasi ini, seluruh identitas dan transaksi menggunakan data simulasi.
+
+5
+00:00:29,070 --> 00:00:36,334
+Warga memulai dengan mengisi identitas simulasi, alamat surat elektronik, serta informasi kepesertaan.
+
+6
+00:00:36,334 --> 00:00:41,533
+Setelah terdaftar dan masuk, peserta mendapatkan akses ke dasbor pribadi.
+
+7
+00:00:42,695 --> 00:00:48,602
+Pada dasbor warga, identitas peserta tampil bersama ringkasan layanan dan tagihan.
+
+8
+00:00:48,602 --> 00:00:55,158
+Tombol pintas membawa warga langsung ke pengajuan layanan, pengaduan, atau informasi iuran.
+
+9
+00:00:56,320 --> 00:01:00,107
+Kartu digital memuat nomor peserta dan kelas layanan.
+
+10
+00:01:00,107 --> 00:01:07,610
+Warga dapat membuka kembali kartu dari akunnya, lalu menggunakan tombol cetak ketika membutuhkan salinan.
+
+11
+00:01:08,778 --> 00:01:14,292
+Di daftar keluarga, setiap anggota memiliki nomor dan status kepesertaan tersendiri.
+
+12
+00:01:14,292 --> 00:01:23,087
+Kita akan menggunakan salah satu anggota yang aktif sebagai penerima layanan, sehingga permohonan tercatat atas nama orang yang tepat.
+
+13
+00:01:24,278 --> 00:01:32,806
+Di direktori, warga dapat menyaring fasilitas menurut jenisnya, memilih hasil pencarian, lalu melihat lokasi pada peta.
+
+14
+00:01:32,806 --> 00:01:40,688
+Contoh di layar memperlihatkan rute ke Klinik Gajah Mada, lengkap dengan jarak dan perkiraan waktu perjalanan.
+
+15
+00:01:41,862 --> 00:01:47,412
+Untuk contoh ini, tujuan kunjungannya adalah Rumah Sakit Simulasi Sehat Warga.
+
+16
+00:01:47,412 --> 00:01:55,880
+Halaman detail menampilkan jenis fasilitas dan lokasinya, agar warga dapat memeriksa tujuan sebelum mengajukan layanan.
+
+17
+00:01:57,070 --> 00:02:03,184
+Pada formulir pengajuan, kita ubah penerima dari peserta utama menjadi anggota keluarga.
+
+18
+00:02:03,184 --> 00:02:08,534
+Kita pilih anggota yang terdaftar, kemudian periksa kembali fasilitas tujuan.
+
+19
+00:02:09,695 --> 00:02:15,935
+Berikutnya kita pilih layanan spesialis, tanggal kunjungan, dan sesi poli yang tersedia.
+
+20
+00:02:15,935 --> 00:02:20,189
+Daftar jam praktik membantu warga memilih waktu yang sesuai.
+
+21
+00:02:20,189 --> 00:02:24,018
+Setelah keperluan kunjungan diisi, permohonan dikirim.
+
+22
+00:02:25,195 --> 00:02:30,670
+Sistem menghasilkan nomor pengajuan dan mencatat status menunggu verifikasi.
+
+23
+00:02:30,670 --> 00:02:34,343
+Nomor antrean untuk sesi poli sudah tampil di sini.
+
+24
+00:02:34,343 --> 00:02:39,170
+Selanjutnya kita ikuti nomor pengajuan yang sama dari sisi petugas.
+
+25
+00:02:40,320 --> 00:02:43,785
+Tampilan petugas memusatkan pekerjaan administrasi.
+
+26
+00:02:43,785 --> 00:02:52,005
+Dari dasbor ini, petugas bisa memeriksa permohonan yang menunggu, menangani pengaduan, dan mengelola fasilitas kesehatan.
+
+27
+00:02:53,195 --> 00:02:56,567
+Petugas membuka detail pengajuan keluarga tadi.
+
+28
+00:02:56,567 --> 00:03:06,180
+Di halaman yang sama, petugas dapat memeriksa penerima layanan, fasilitas tujuan, dan riwayat status sebelum memverifikasi permohonan.
+
+29
+00:03:07,362 --> 00:03:09,489
+Permohonan kini terverifikasi.
+
+30
+00:03:09,489 --> 00:03:14,735
+Petugas menetapkan tanggal serta jam kunjungan dalam sesi poli yang aktif.
+
+31
+00:03:14,735 --> 00:03:20,408
+Perubahan ini tersimpan sehingga warga dapat melihat hasilnya dari akun sendiri.
+
+32
+00:03:21,570 --> 00:03:23,610
+Kita kembali ke akun warga.
+
+33
+00:03:23,610 --> 00:03:28,520
+Status pengajuan yang tadi menunggu sekarang menjadi dijadwalkan.
+
+34
+00:03:28,520 --> 00:03:34,790
+Nomor antrean, nama poli, tanggal, dan jam sesi dapat dibaca pada detail pengajuan.
+
+35
+00:03:35,945 --> 00:03:40,285
+Di bagian riwayat, setiap perubahan tercatat berurutan.
+
+36
+00:03:40,285 --> 00:03:47,386
+Warga dapat melihat kapan permohonan dikirim, diverifikasi, lalu dijadwalkan oleh petugas.
+
+37
+00:03:48,570 --> 00:03:51,025
+Sekarang kita buka daftar iuran.
+
+38
+00:03:51,025 --> 00:03:58,158
+Setiap baris menunjukkan periode, jumlah yang harus dibayar, jatuh tempo, dan status tagihan.
+
+39
+00:03:58,158 --> 00:04:00,919
+Kita pilih tagihan yang belum lunas.
+
+40
+00:04:02,070 --> 00:04:09,214
+Pada halaman pembayaran, kita pilih simulasi transfer bank, periksa nominal, dan centang persetujuan.
+
+41
+00:04:09,214 --> 00:04:14,660
+Konfirmasi ini mencatat pembayaran di dalam prototipe tanpa memindahkan uang.
+
+42
+00:04:15,820 --> 00:04:21,692
+Setelah konfirmasi, kuitansi mencantumkan nomor pembayaran, periode, dan nominal.
+
+43
+00:04:21,692 --> 00:04:29,014
+Warga bisa mencari transaksi ini lagi melalui riwayat pembayaran atau mencetak bukti jika diperlukan.
+
+44
+00:04:30,195 --> 00:04:35,015
+Misalnya warga ingin mengetahui letak periode iuran pada kuitansi.
+
+45
+00:04:35,015 --> 00:04:38,228
+Kita tulis pertanyaan itu sebagai pengaduan.
+
+46
+00:04:38,228 --> 00:04:43,705
+Sistem memberi nomor tiket agar pertanyaan dan jawabannya mudah ditelusuri.
+
+47
+00:04:44,862 --> 00:04:51,476
+Petugas membuka tiket yang baru masuk, membaca pertanyaan warga, lalu mulai menangani pengaduan.
+
+48
+00:04:51,476 --> 00:04:56,988
+Setelah memberikan petunjuk yang sesuai, petugas menandai tiket sebagai selesai.
+
+49
+00:04:58,153 --> 00:05:02,721
+Di akun warga, tanggapan petugas kini tersedia pada detail tiket.
+
+50
+00:05:02,721 --> 00:05:10,802
+Dalam contoh ini, warga diarahkan untuk membuka transaksi dari menu pembayaran dan memeriksa periode pada kuitansi.
+
+51
+00:05:11,987 --> 00:05:16,604
+Halaman notifikasi mengumpulkan pembaruan layanan dalam satu tempat.
+
+52
+00:05:16,604 --> 00:05:22,580
+Warga dapat memilih pemberitahuan untuk melihat perubahan yang berkaitan dengan akunnya.
+
+53
+00:05:23,737 --> 00:05:30,092
+Jika warga belum mengenal alur permohonan, mereka bisa bertanya kepada Asisten Sehat Warga.
+
+54
+00:05:30,092 --> 00:05:34,771
+Kita kirim pertanyaan sederhana, bagaimana cara mengajukan layanan?
+
+55
+00:05:35,945 --> 00:05:40,677
+Asisten menampilkan panduan yang dapat diikuti warga di dalam portal.
+
+56
+00:05:40,677 --> 00:05:47,467
+Fitur percakapan ini membantu menjelaskan prosedur administratif dan cara menggunakan menu layanan.
+
+57
+00:05:48,653 --> 00:05:53,120
+Sesi poli yang dipilih warga berasal dari pengaturan fasilitas.
+
+58
+00:05:53,120 --> 00:06:00,849
+Petugas dapat mengatur poli, jenis layanan, hari praktik, serta jam buka dan tutup sebagai dasar penjadwalan.
+
+59
+00:06:02,028 --> 00:06:04,634
+Aplikasi ini dibangun dengan Flask.
+
+60
+00:06:04,634 --> 00:06:12,524
+Modul warga menangani pengajuan, modul petugas memproses verifikasi, dan lapisan data menyimpan perubahan.
+
+61
+00:06:12,524 --> 00:06:17,884
+Halaman berbasis Jinja kemudian menampilkan hasil sesuai peran pengguna.
+
+62
+00:06:19,070 --> 00:06:26,491
+Dari satu pengajuan keluarga, kita telah melihat bagaimana warga dan petugas bekerja melalui portal yang sama.
+
+63
+00:06:26,491 --> 00:06:30,674
+Terima kasih telah menyaksikan demonstrasi proyek Sehat Warga.

@@ -12,10 +12,13 @@ class ServiceRequest(db.Model):
     health_facility_id = db.Column(db.Integer, db.ForeignKey("health_facilities.id"), nullable=False)
     service_type = db.Column(db.String(30), nullable=False)  # GENERAL, DENTAL, MATERNAL, SPECIALIST, OTHER
     scheduled_date = db.Column(db.Date, nullable=True)
+    scheduled_time = db.Column(db.Time, nullable=True)  # Local time in Asia/Jakarta
     complaint_summary = db.Column(db.Text, nullable=True)
     status = db.Column(db.String(20), nullable=False, default="SUBMITTED")  # SUBMITTED, VERIFIED, SCHEDULED, COMPLETED, CANCELLED, REJECTED
     created_at = db.Column(db.DateTime, default=datetime.utcnow, nullable=False)
     updated_at = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow, nullable=False)
+
+    queue_ticket = db.relationship("QueueTicket", uselist=False)
 
     # Relationships
     participant = db.relationship("Participant", back_populates="service_requests")

@@ -19,3 +19,6 @@ __all__ = [
     "Payment",
     "Complaint",
 ]
+
+from app.models.notification import Announcement, NoticeRead
+from app.models.clinic_session import ClinicSession, QueueCounter, QueueTicket

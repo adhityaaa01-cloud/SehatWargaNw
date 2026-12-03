@@ -1,8 +1,13 @@
 from datetime import date
 from flask import Blueprint, render_template, abort, redirect, url_for, flash, request
 from flask_login import current_user
-from sqlalchemy import select, func, or_
+from sqlalchemy import case, select, func, or_, true
+from sqlalchemy.orm import joinedload, selectinload
+from itsdangerous import BadData
+from app.services import facility_lookup
 from app.extensions import db
+from app.models.clinic_session import ClinicSession
+from app.services.clinic_queue import DAYS
 from app.models.family_member import FamilyMember
 from app.models.health_facility import HealthFacility
 from app.models.service_request import ServiceRequest
@@ -58,29 +63,35 @@ def dashboard():
     if not participant:
         abort(404)
 
-    active_family_count = len([
-        m for m in participant.family_members if m.membership_status == "ACTIVE"
-    ])
-
-    total_services = db.session.execute(
-        select(func.count(ServiceRequest.id)).filter_by(participant_id=participant.id)
-    ).scalar() or 0
-
-    active_services = db.session.execute(
-        select(func.count(ServiceRequest.id)).filter(
-            ServiceRequest.participant_id == participant.id,
-            ServiceRequest.status.in_(["SUBMITTED", "VERIFIED", "SCHEDULED"]),
-        )
-    ).scalar() or 0
-
-    completed_services = db.session.execute(
-        select(func.count(ServiceRequest.id)).filter_by(
-            participant_id=participant.id, status="COMPLETED"
-        )
-    ).scalar() or 0
+    family_count = select(func.count(FamilyMember.id)).filter_by(
+        participant_id=participant.id, membership_status="ACTIVE"
+    ).scalar_subquery()
+    service_stats = select(
+        func.count(ServiceRequest.id).label("total"),
+        func.count(case((ServiceRequest.status.in_(("SUBMITTED", "VERIFIED", "SCHEDULED")), 1))).label("active"),
+        func.count(case((ServiceRequest.status == "COMPLETED", 1))).label("completed"),
+    ).filter_by(participant_id=participant.id).subquery()
+    bill_stats = select(
+        func.count(Contribution.id).label("unpaid"),
+        func.coalesce(func.sum(Contribution.amount), 0).label("amount"),
+    ).where(Contribution.participant_id == participant.id, Contribution.status.in_(("UNPAID", "OVERDUE"))).subquery()
+    complaint_stats = select(
+        func.count(Complaint.id).label("total"),
+        func.count(case((Complaint.status == STATUS_IN_PROGRESS, 1))).label("processing"),
+        func.count(case((Complaint.status == STATUS_RESOLVED, 1))).label("resolved"),
+    ).filter_by(user_id=current_user.id).subquery()
+    # Each aggregate returns exactly one row, including for an empty account.
+    (active_family_count, total_services, active_services, completed_services,
+     unpaid_contributions_count, total_unpaid_amount, total_complaints,
+     processing_complaints, resolved_complaints) = db.session.execute(
+        select(family_count, service_stats, bill_stats, complaint_stats)
+        .select_from(service_stats.join(bill_stats, true()).join(complaint_stats, true()))
+    ).one()
 
     recent_services = db.session.execute(
-        select(ServiceRequest)
+        select(ServiceRequest).options(joinedload(ServiceRequest.health_facility),
+                                       joinedload(ServiceRequest.family_member),
+                                       selectinload(ServiceRequest.histories))
         .filter_by(participant_id=participant.id)
         .order_by(ServiceRequest.created_at.desc())
         .limit(5)
@@ -91,37 +102,6 @@ def dashboard():
     current_bill = db.session.execute(
         select(Contribution).filter_by(participant_id=participant.id, billing_period=current_period)
     ).scalar_one_or_none()
-
-    unpaid_contributions_count = db.session.execute(
-        select(func.count(Contribution.id)).filter(
-            Contribution.participant_id == participant.id,
-            Contribution.status.in_(["UNPAID", "OVERDUE"]),
-        )
-    ).scalar() or 0
-
-    total_unpaid_amount = db.session.execute(
-        select(func.coalesce(func.sum(Contribution.amount), 0)).filter(
-            Contribution.participant_id == participant.id,
-            Contribution.status.in_(["UNPAID", "OVERDUE"]),
-        )
-    ).scalar() or 0
-
-    # Complaint statistics (Stage 7)
-    total_complaints = db.session.execute(
-        select(func.count(Complaint.id)).filter_by(user_id=current_user.id)
-    ).scalar() or 0
-
-    processing_complaints = db.session.execute(
-        select(func.count(Complaint.id)).filter_by(
-            user_id=current_user.id, status=STATUS_IN_PROGRESS
-        )
-    ).scalar() or 0
-
-    resolved_complaints = db.session.execute(
-        select(func.count(Complaint.id)).filter_by(
-            user_id=current_user.id, status=STATUS_RESOLVED
-        )
-    ).scalar() or 0
 
     return render_template(
         "citizen/dashboard.html",
@@ -293,7 +273,8 @@ def service_requests_list():
     page = request.args.get("page", 1, type=int)
     per_page = 10
 
-    query = select(ServiceRequest).filter_by(participant_id=participant.id)
+    query = select(ServiceRequest).options(joinedload(ServiceRequest.health_facility),
+                                           joinedload(ServiceRequest.family_member)).filter_by(participant_id=participant.id)
 
     if selected_status in VALID_STATUSES:
         query = query.filter(ServiceRequest.status == selected_status)
@@ -316,6 +297,18 @@ def service_requests_list():
         valid_statuses=VALID_STATUSES,
         valid_service_types=VALID_SERVICE_TYPES,
     )
+
+
+@citizen_bp.get("/services/facilities/search")
+@role_required("citizen")
+def search_service_facilities():
+    query = request.args.get("q", "").strip()
+    if not 3 <= len(query) <= 120:
+        return {"results": []}
+    try:
+        return {"results": facility_lookup.lookup(query)}
+    except (OSError, ValueError, KeyError):
+        return {"results": [], "error": "Pencarian tambahan belum tersedia. Coba lagi nanti."}, 503
 
 
 @citizen_bp.route("/services/request", methods=["GET", "POST"])
@@ -341,10 +334,29 @@ def service_request_create():
         .order_by(FamilyMember.full_name.asc())
     ).scalars().all()
 
+    slots = db.session.scalars(select(ClinicSession).join(HealthFacility).where(HealthFacility.is_active.is_(True))
+                               .order_by(ClinicSession.clinic, ClinicSession.weekday, ClinicSession.opens))
+    calendar = {}
+    for slot in slots:
+        choices = calendar.setdefault(slot.facility_id, [])
+        if slot.active:
+            choices.append(dict(id=slot.id, kind=slot.service_type, weekday=slot.weekday,
+                                label=f"{slot.clinic} · {DAYS[slot.weekday]} {slot.opens:%H:%M}–{slot.closes:%H:%M} WIB"))
     form = ServiceRequestForm()
     form.health_facility_id.choices = [("", "-- Pilih Fasilitas Kesehatan --")] + [
-        (str(f.id), f"{f.name} ({f.facility_code}) - {f.city or 'Umum'}") for f in facilities
+        (str(f.id), f"{f.name} — {', '.join(filter(None, (f.address, f.city))) or 'Lokasi belum tersedia'}") for f in facilities
     ]
+    external = None
+    selection = form.health_facility_id.data or ""
+    if selection.startswith("osm:") and len(selection) <= 4000:
+        try:
+            external = facility_lookup.signer().loads(selection[4:])
+        except BadData:
+            pass
+        if external:
+            form.health_facility_id.choices.append((selection, external["name"] + " — " + external["address"]))
+    if request.method == "GET" and request.args.get("facility_id", type=int) in {f.id for f in facilities}:
+        form.health_facility_id.data = str(request.args.get("facility_id", type=int))
     form.family_member_id.choices = [("", "-- Pilih Anggota Keluarga --")] + [
         (str(m.id), f"{m.full_name} ({m.member_number}) - {m.relationship}") for m in family_members
     ]
@@ -356,7 +368,7 @@ def service_request_create():
                 flash("Silakan pilih anggota keluarga yang akan menerima layanan kesehatan.", "danger")
                 return render_template(
                     "citizen/services/request.html",
-                    form=form,
+                    form=form, calendar=calendar,
                     participant=participant,
                     has_family_members=len(family_members) > 0,
                 )
@@ -366,13 +378,13 @@ def service_request_create():
                 flash("Pilihan anggota keluarga tidak valid.", "danger")
                 return render_template(
                     "citizen/services/request.html",
-                    form=form,
+                    form=form, calendar=calendar,
                     participant=participant,
                     has_family_members=len(family_members) > 0,
                 )
 
         try:
-            facility_id = int(form.health_facility_id.data)
+            facility_id = facility_lookup.resolve_choice(external) if external else int(form.health_facility_id.data)
             service_req = create_service_request(
                 participant=participant,
                 health_facility_id=facility_id,
@@ -382,17 +394,20 @@ def service_request_create():
                 beneficiary_type=form.beneficiary_type.data,
                 family_member_id=target_family_id,
                 user_id=current_user.id,
+                clinic_session_id=request.form.get("clinic_session_id", type=int),
             )
             flash(f"Pengajuan layanan berhasil dikirim dengan nomor {service_req.request_number}.", "success")
             return redirect(url_for("citizen.service_request_detail", request_id=service_req.id))
         except ValueError as ve:
+            db.session.rollback()
             flash(str(ve), "danger")
         except Exception:
+            db.session.rollback()
             flash("Terjadi kesalahan sistem saat memproses pengajuan layanan.", "danger")
 
     return render_template(
         "citizen/services/request.html",
-        form=form,
+        form=form, calendar=calendar,
         participant=participant,
         has_family_members=len(family_members) > 0,
     )

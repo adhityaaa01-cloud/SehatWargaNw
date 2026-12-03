@@ -14,6 +14,8 @@ class Payment(db.Model):
     paid_at = db.Column(db.DateTime, nullable=True)
     created_at = db.Column(db.DateTime, default=datetime.utcnow, nullable=False)
 
+    reviewed_by = db.Column(db.Integer, db.ForeignKey("users.id"))
+
     # Relationships
     contribution = db.relationship("Contribution", back_populates="payments")
 

@@ -65,6 +65,7 @@ class Stage3TestCase(unittest.TestCase):
             "password": "Password123!",
             "confirm_password": "Password123!",
             "birth_date": "1990-05-15",
+            "nik": "0000001505900001", "birthplace": "Kota Demo", "domicile": "Kota Contoh",
             "gender": "MALE",
             "service_class": "CLASS_1",
         }
@@ -82,6 +83,14 @@ class Stage3TestCase(unittest.TestCase):
         participant = user.participant
         self.assertIsNotNone(participant)
         self.assertEqual(participant.full_name, "Budi Santoso")
+
+        self.assertEqual(participant.simulation_identity.nik, post_data["nik"])
+        self.assertEqual(participant.simulation_identity.domicile, "Kota Contoh")
+        for invalid_nik in (post_data["nik"], "0000000101010002", "1234567890123456"):
+            invalid_email = "test_rejected@example.com"
+            rejected = self.client.post("/register", data={**post_data, "email": invalid_email, "nik": invalid_nik})
+            self.assertEqual(rejected.status_code, 400)
+            self.assertIsNone(db.session.scalar(select(User.id).filter_by(email=invalid_email)))
 
         # E. Participant number generated backend + unique
         self.assertTrue(participant.participant_number.startswith("SW-"))
@@ -108,6 +117,7 @@ class Stage3TestCase(unittest.TestCase):
             "password": "Password123!",
             "confirm_password": "Password123!",
             "birth_date": "1992-01-01",
+            "nik": "0000000101920001", "birthplace": "Kota Demo", "domicile": "Kota Contoh",
             "gender": "FEMALE",
             "service_class": "CLASS_2",
         }
@@ -140,6 +150,7 @@ class Stage3TestCase(unittest.TestCase):
                 "password": "short",
                 "confirm_password": "short",
                 "birth_date": "1990-01-01",
+                "nik": "0000000101900001", "birthplace": "Kota Demo", "domicile": "Kota Contoh",
                 "gender": "MALE",
                 "service_class": "CLASS_3",
             },
@@ -158,6 +169,7 @@ class Stage3TestCase(unittest.TestCase):
                 "password": "Password123!",
                 "confirm_password": "DifferentPass!",
                 "birth_date": "1990-01-01",
+                "nik": "0000000101900001", "birthplace": "Kota Demo", "domicile": "Kota Contoh",
                 "gender": "MALE",
                 "service_class": "CLASS_3",
             },
@@ -199,6 +211,7 @@ class Stage3TestCase(unittest.TestCase):
                 "password": "Password123!",
                 "confirm_password": "Password123!",
                 "birth_date": "1995-01-01",
+                "nik": "0000000101950001", "birthplace": "Kota Demo", "domicile": "Kota Contoh",
                 "gender": "UNKNOWN_GENDER",
                 "service_class": "CLASS_1",
             },
@@ -217,6 +230,7 @@ class Stage3TestCase(unittest.TestCase):
                 "password": "Password123!",
                 "confirm_password": "Password123!",
                 "birth_date": "1995-01-01",
+                "nik": "0000000101950001", "birthplace": "Kota Demo", "domicile": "Kota Contoh",
                 "gender": "MALE",
                 "service_class": "VIP_CLASS",
             },
@@ -237,6 +251,7 @@ class Stage3TestCase(unittest.TestCase):
             "password": "Password123!",
             "confirm_password": "Password123!",
             "birth_date": "1990-01-01",
+            "nik": "0000000101900001", "birthplace": "Kota Demo", "domicile": "Kota Contoh",
             "gender": "MALE",
             "service_class": "CLASS_1",
             "role": "admin",

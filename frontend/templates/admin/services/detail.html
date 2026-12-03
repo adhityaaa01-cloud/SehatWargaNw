@@ -12,6 +12,10 @@
         <h1 class="text-3xl text-primary font-bold mb-1">
           Kelola Pengajuan <span class="mono">{{ req.request_number }}</span>
         </h1>
+        {% if req.queue_ticket %}
+          {% set ticket = req.queue_ticket %}
+          <p><strong>Nomor antrean {{ "%03d"|format(ticket.number) }}</strong> · {{ ticket.session.clinic }} · {{ ticket.visit_date.strftime('%d/%m/%Y') }} · {{ ticket.session.opens.strftime('%H:%M') }}–{{ ticket.session.closes.strftime('%H:%M') }} WIB{% if req.status in ['REJECTED','CANCELLED'] %} · Tidak berlaku{% endif %}</p>
+        {% endif %}
         <div class="text-sm text-muted">
           Dibuat pada {{ req.created_at.strftime('%d %B %Y pukul %H:%M') if req.created_at else '-' }}
         </div>
@@ -107,7 +111,7 @@
             <div class="text-xs text-muted font-medium">Jenis Layanan &amp; Jadwal</div>
             <div class="font-semibold text-body mt-2px">{{ valid_service_types.get(req.service_type, req.service_type) }}</div>
             <div class="text-sm font-semibold text-accent mt-1">
-              Jadwal: {{ req.scheduled_date.strftime('%d %B %Y') if req.scheduled_date else '-' }}
+              Jadwal: {{ req.scheduled_date.strftime('%d %B %Y') if req.scheduled_date else '-' }}{% if req.scheduled_time %} · {{ req.scheduled_time.strftime('%H:%M') }} WIB{% endif %}
             </div>
           </div>
         </div>
@@ -172,27 +176,7 @@
           <p class="text-sm text-muted mb-14px">
             Tetapkan tanggal pelaksanaan kunjungan layanan kesehatan di fasilitas kesehatan rujukan.
           </p>
-          <form method="POST" action="{{ url_for('admin.service_schedule', request_id=req.id) }}" novalidate>
-            {{ schedule_form.hidden_tag() }}
-            <div class="grid grid-two gap-14px mb-14px">
-              <div class="form-group">
-                <label for="scheduled_date" class="text-xs font-semibold text-body block mb-1">
-                  Tanggal Layanan <span class="text-danger">*</span>
-                </label>
-                {{ schedule_form.scheduled_date(class="form-control" + (" is-invalid" if schedule_form.scheduled_date.errors else ""), type="date", style="font-size: 13px;") }}
-                {% for error in schedule_form.scheduled_date.errors %}
-                  <div class="form-error text-danger text-xs mt-1">{{ error }}</div>
-                {% endfor %}
-              </div>
-              <div class="form-group">
-                <label for="note" class="text-xs font-semibold text-body block mb-1">Catatan Jadwal / Poli</label>
-                {{ schedule_form.note(class="form-control", placeholder="Contoh: Poli Umum Lt. 2 pukul 09:00", style="font-size: 13px; height: 38px;") }}
-              </div>
-            </div>
-            <button type="submit" class="btn btn-primary btn-rounded text-sm" style="background: #7c3aed; border-color: #7c3aed;">
-              Tetapkan Jadwal Layanan
-            </button>
-          </form>
+          {% include 'admin/services/_schedule.html' %}
         </div>
 
         <!-- Panel 2: Reject -->
@@ -219,6 +203,7 @@
         </div>
 
       {% elif req.status == 'SCHEDULED' %}
+        <details><summary>Ubah jadwal kunjungan</summary>{% include "admin/services/_schedule.html" %}</details>
         <!-- Panel 1: Complete -->
         <div class="action-box" style="border-color: #a7f3d0; background: #f0fdf4;">
           <div class="action-box-title text-success">Selesaikan Pelayanan Kesehatan (COMPLETED)</div>

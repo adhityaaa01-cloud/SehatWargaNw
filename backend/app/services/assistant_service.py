@@ -1,6 +1,8 @@
 import logging
 from typing import Dict, Any, Optional, List, Tuple
-from app.services.facility_service import find_nearest_facilities, search_facilities
+import re
+from app.services import mapbox_service
+from app.services.facility_service import haversine_distance
 from app.services.ai_service import get_ai_provider, FallbackAIProvider, extract_facility_filter, extract_city_filter
 from app.services.assistant_safety import deterministic_safety, redact_sensitive
 from app.services.assistant_runtime import generate, status
@@ -149,69 +151,18 @@ def process_assistant_chat(
                 "facilities": [],
             }, 200
 
-        # Location is available, query nearest active facilities from database
-        facilities = find_nearest_facilities(
-            latitude=lat,
-            longitude=lon,
-            facility_type=facility_type,
-            limit=5,
-        )
-
-        if not facilities:
-            return {
-                "success": True,
-                "message": "Maaf, tidak ditemukan fasilitas kesehatan aktif di sekitar lokasi Anda.",
-                "intent": "FACILITY_NEARBY",
-                "requires_location": False,
-                "facility_type": facility_type,
-                "user_location": {"latitude": lat, "longitude": lon},
-                "facilities": [],
-            }, 200
-
-        nearest = facilities[0]
-        has_coords = any(f.get("latitude") is not None and f.get("longitude") is not None for f in facilities)
-        
-        map_note = (
-            "Saya juga menampilkan lokasinya pada peta di bawah."
-            if has_coords
-            else "Data lokasi peta untuk fasilitas ini belum tersedia."
-        )
-
-        bot_message = (
-            f"Saya menemukan beberapa fasilitas kesehatan terdekat dari lokasi Anda.\n\n"
-            f"Yang paling dekat adalah {nearest['name']} dengan perkiraan jarak {nearest['distance_km']} km (perkiraan garis lurus).\n\n"
-            f"Koordinat:\n{nearest['latitude']}, {nearest['longitude']}\n\n"
-            f"{map_note}"
-        )
-
-        return {
-            "success": True,
-            "message": bot_message,
-            "intent": "FACILITY_NEARBY",
-            "requires_location": False,
-            "facility_type": facility_type,
-            "user_location": {"latitude": lat, "longitude": lon},
-            "facilities": facilities,
-        }, 200
+        return process_location_recommendation(lat, lon, facility_type)
 
     # 2. Handle FACILITY_SEARCH (text search or by city)
     if intent == "FACILITY_SEARCH":
-        facilities = search_facilities(
-            query=validated_msg,
-            facility_type=facility_type,
-            city=city,
-            limit=5,
-        )
-
-        if not facilities:
-            # Fallback search by type or city if raw query was too specific
-            if facility_type or city:
-                facilities = search_facilities(
-                    query=None,
-                    facility_type=facility_type,
-                    city=city,
-                    limit=5,
-                )
+        query = re.sub(r"\b(?:di|kota)\s+.*$", "", validated_msg, flags=re.I)
+        query = re.sub(r"\b(?:tolong|carikan|cari|lokasi|alamat|dimana|rumah sakit|rs|klinik|puskesmas|fasilitas kesehatan|faskes|daftar|gigi)\b", "", query, flags=re.I).strip(" ?.!")
+        try:
+            result = mapbox_service.search(query=query[:150], city=city or "Lamongan",
+                                           facility_type=facility_type or "HOSPITAL")
+        except mapbox_service.MapboxError as error:
+            return {"success": False, "message": str(error)}, error.status
+        facilities = _map_cards(result, facility_type)[:5]
 
         if not facilities:
             return {
@@ -226,7 +177,7 @@ def process_assistant_chat(
 
         names = [f"- {f['name']} ({f['facility_type_label']}) - {f['city']}" for f in facilities]
         bot_message = (
-            f"Berikut fasilitas kesehatan yang ditemukan:\n"
+            f"Berikut fasilitas kesehatan dari Mapbox:\n"
             + "\n".join(names)
             + "\n\nAnda dapat melihat informasi lengkap pada kartu rincian di bawah."
         )
@@ -250,6 +201,12 @@ def process_assistant_chat(
         "requires_location": False, "facility_type": facility_type,
         "user_location": None, "facilities": [],
     }, 200
+
+
+def _map_cards(result, facility_type):
+    return [dict(row, latitude=row["lat"], longitude=row["lng"], facility_type=facility_type,
+                 facility_type_label=row["type_label"] or "Fasilitas kesehatan")
+            for row in result["facilities"]]
 
 
 def process_location_recommendation(
@@ -281,12 +238,15 @@ def process_location_recommendation(
 
     if facility_type is not None and (not isinstance(facility_type, str) or facility_type not in {"HOSPITAL", "PUSKESMAS", "CLINIC", "DENTAL_CLINIC", "OTHER"}):
         return {"success": False, "message": "Jenis fasilitas tidak valid."}, 400
-    facilities = find_nearest_facilities(
-        latitude=lat,
-        longitude=lon,
-        facility_type=facility_type,
-        limit=5,
-    )
+    try:
+        result = mapbox_service.search(lat=lat, lng=lon, facility_type=facility_type or "")
+    except mapbox_service.MapboxError as error:
+        return {"success": False, "message": str(error)}, error.status
+    facilities = _map_cards(result, facility_type)
+    for facility in facilities:
+        facility["distance_km"] = haversine_distance(lat, lon, facility["latitude"], facility["longitude"])
+    facilities.sort(key=lambda facility: facility["distance_km"])
+    facilities = facilities[:5]
 
     if not facilities:
         return {
@@ -308,7 +268,7 @@ def process_location_recommendation(
     )
 
     bot_message = (
-        f"Saya menemukan beberapa fasilitas kesehatan terdekat dari lokasi Anda.\n\n"
+        f"Saya menemukan fasilitas kesehatan di sekitar Anda melalui Mapbox.\n\n"
         f"Yang paling dekat adalah {nearest['name']} dengan perkiraan jarak {nearest['distance_km']} km (perkiraan garis lurus).\n\n"
         f"Koordinat:\n{nearest['latitude']}, {nearest['longitude']}\n\n"
         f"{map_note}"

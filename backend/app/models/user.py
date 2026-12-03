@@ -16,6 +16,9 @@ class User(UserMixin, db.Model):
     created_at = db.Column(db.DateTime, default=datetime.utcnow, nullable=False)
     updated_at = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow, nullable=False)
 
+    popup_enabled = db.Column(db.Boolean, nullable=False, server_default=db.true())
+    promo_since = db.Column(db.DateTime, nullable=True)
+
     # Relationships
     participant = db.relationship("Participant", back_populates="user", uselist=False)
     complaints = db.relationship("Complaint", back_populates="user")

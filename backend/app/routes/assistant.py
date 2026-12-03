@@ -123,7 +123,8 @@ def chat_api():
     if current_user.is_authenticated and status == 200 and result.get("success"):
         active_thread = thread or secrets.token_hex(16)
         db.session.add(ChatTurn(user_id=current_user.id, thread=active_thread, first_turn=thread is None,
-                                question=message.strip(), answer=result["message"]))
+                                question=message.strip(), answer=("Hasil pencarian Mapbox ditampilkan saat percakapan berlangsung."
+                                    if result.get("facilities") else result["message"])))
         db.session.commit()
         result["thread"] = active_thread
     return jsonify(result), status

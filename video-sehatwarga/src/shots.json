@@ -1,0 +1,239 @@
+{
+  "home": {
+    "path": "/",
+    "target": [
+      0.03,
+      0.5021,
+      0.0842,
+      0.0657
+    ]
+  },
+  "register": {
+    "path": "/register",
+    "target": [
+      0.3075,
+      0.4643,
+      0.3851,
+      0.0629
+    ]
+  },
+  "login": {
+    "path": "/login",
+    "target": [
+      0.3367,
+      0.3829,
+      0.3265,
+      0.0629
+    ]
+  },
+  "facility": {
+    "path": "/facilities/6",
+    "target": [
+      0.2211,
+      0.5871,
+      0.5578,
+      0.0321
+    ]
+  },
+  "dashboard": {
+    "path": "/citizen/dashboard",
+    "target": [
+      0.082,
+      0.1814,
+      0.3199,
+      0.06
+    ]
+  },
+  "profile": {
+    "path": "/citizen/profile"
+  },
+  "card": {
+    "path": "/citizen/card",
+    "target": [
+      0.3466,
+      0.18,
+      0.3067,
+      0.0514
+    ]
+  },
+  "family": {
+    "path": "/citizen/family",
+    "target": [
+      0.7518,
+      0.1814,
+      0.1662,
+      0.0629
+    ]
+  },
+  "request-who": {
+    "path": "/citizen/services/request?facility_id=6",
+    "target": [
+      0.2606,
+      0.4007,
+      0.4788,
+      0.0629
+    ]
+  },
+  "request-when": {
+    "path": "/citizen/services/request?facility_id=6",
+    "target": [
+      0.2606,
+      0.2943,
+      0.4788,
+      0.0643
+    ]
+  },
+  "request-send": {
+    "path": "/citizen/services/request?facility_id=6",
+    "target": [
+      0.2606,
+      0.7164,
+      0.1501,
+      0.0629
+    ]
+  },
+  "submitted": {
+    "path": "/citizen/services/6",
+    "target": [
+      0.0754,
+      0.3214,
+      0.4122,
+      0.0514
+    ]
+  },
+  "admin": {
+    "path": "/admin/dashboard",
+    "target": [
+      0.2086,
+      0.1814,
+      0.3155,
+      0.06
+    ]
+  },
+  "admin-verify": {
+    "path": "/admin/services/6",
+    "target": [
+      0.2174,
+      0.589,
+      0.1837,
+      0.0629
+    ]
+  },
+  "admin-schedule": {
+    "path": "/admin/services/6",
+    "target": [
+      0.2174,
+      0.5311,
+      0.1486,
+      0.0629
+    ]
+  },
+  "history": {
+    "path": "/citizen/services",
+    "target": [
+      0.0878,
+      0.5432,
+      0.0761,
+      0.0593
+    ]
+  },
+  "scheduled": {
+    "path": "/citizen/services/6",
+    "target": [
+      0.3081,
+      0.615,
+      0.2026,
+      0.0343
+    ]
+  },
+  "bills": {
+    "path": "/citizen/contributions",
+    "target": [
+      0.8051,
+      0.635,
+      0.041,
+      0.0629
+    ]
+  },
+  "pay": {
+    "path": "/citizen/contributions/1/pay",
+    "target": [
+      0.284,
+      0.2871,
+      0.4319,
+      0.0629
+    ]
+  },
+  "receipt": {
+    "path": "/citizen/payments/2",
+    "target": [
+      0.2606,
+      0.6957,
+      0.4788,
+      0.0386
+    ]
+  },
+  "complaint": {
+    "path": "/citizen/complaints/create",
+    "target": [
+      0.243,
+      0.2698,
+      0.5139,
+      0.0629
+    ]
+  },
+  "reply": {
+    "path": "/citizen/complaints/4",
+    "target": [
+      0.2035,
+      0.4163,
+      0.593,
+      0.0863
+    ]
+  },
+  "assistant-ask": {
+    "path": "/assistant",
+    "target": [
+      0.2277,
+      0.8271,
+      0.4685,
+      0.0686
+    ]
+  },
+  "assistant-answer": {
+    "path": "/assistant?thread=794f2b452cbbf56f3eda4a3e73c325fd",
+    "target": [
+      0.2723,
+      0.396,
+      0.4454,
+      0.245
+    ]
+  },
+  "assistant-ask2": {
+    "path": "/assistant?thread=794f2b452cbbf56f3eda4a3e73c325fd",
+    "target": [
+      0.2277,
+      0.8271,
+      0.4685,
+      0.0686
+    ]
+  },
+  "assistant-answer2": {
+    "path": "/assistant?thread=794f2b452cbbf56f3eda4a3e73c325fd",
+    "target": [
+      0.2723,
+      0.1867,
+      0.4454,
+      0.455
+    ]
+  },
+  "assistant-history": {
+    "path": "/assistant?thread=794f2b452cbbf56f3eda4a3e73c325fd",
+    "target": [
+      0.03,
+      0.8115,
+      0.1523,
+      0.09
+    ]
+  }
+}

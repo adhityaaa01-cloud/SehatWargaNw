@@ -2,6 +2,14 @@
 window.SehatWarga = (() => {
   let mapPromise;
   function loadMapLibrary() {
+    if (!document.querySelector('link[data-mapbox-style]')) {
+      const style = document.createElement('link');
+      style.rel = 'stylesheet';
+      style.href = 'https://api.mapbox.com/mapbox-gl-js/v3.25.0/mapbox-gl.css';
+      style.dataset.mapboxStyle = '';
+      style.onerror = () => style.remove();
+      document.head.append(style);
+    }
     if (window.mapboxgl) return Promise.resolve(window.mapboxgl);
     if (!mapPromise) mapPromise = new Promise((resolve,reject) => {
       const script = document.createElement('script');

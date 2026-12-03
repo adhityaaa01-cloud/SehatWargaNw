@@ -14,6 +14,7 @@
 .assistant-sidebar .assistant-badge { margin-top: 16px; }
 .assistant-new-chat { width: 100%; margin-top: 24px; font-size: 13px; }
 .assistant-session, .assistant-history-note { margin-top: 28px; }
+#chat-history { display: grid; gap: 10px; }
 .assistant-current-chat { display: block; min-height: 44px; padding: 12px; background: #edf7f4; border-left: 2px solid #12675f; border-radius: 6px; color: #123047; font-size: 13px; overflow-wrap: anywhere; }
 .assistant-back-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 24px; font-size: 12px; }
 .assistant-card { min-width: 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden; background: white; border: 1px solid var(--color-border); border-radius: 14px; }

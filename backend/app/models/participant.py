@@ -17,6 +17,8 @@ class Participant(db.Model):
     created_at = db.Column(db.DateTime, default=datetime.utcnow, nullable=False)
     updated_at = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow, nullable=False)
 
+    simulation_identity = db.relationship("SimulationIdentity", uselist=False, cascade="all, delete-orphan")
+
     # Relationships
     user = db.relationship("User", back_populates="participant")
     family_members = db.relationship("FamilyMember", back_populates="participant")
@@ -25,3 +27,12 @@ class Participant(db.Model):
 
     def __repr__(self):
         return f"<Participant {self.id}:{self.participant_number}>"
+
+
+class SimulationIdentity(db.Model):
+    __tablename__ = "simulation_identities"
+
+    participant_id = db.Column(db.Integer, db.ForeignKey("participants.id"), primary_key=True)
+    nik = db.Column(db.String(16), nullable=False, unique=True)
+    birthplace = db.Column(db.String(100), nullable=False)
+    domicile = db.Column(db.String(100), nullable=False)

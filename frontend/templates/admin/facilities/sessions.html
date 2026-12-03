@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Jadwal poli · {{ facility.name }}{% endblock %}
+{% block content %}
+<div class="container dashboard-wrapper">
+  <a href="{{ url_for('admin.facility_edit', facility_id=facility.id) }}">← Edit fasilitas</a>
+  <h1>Jadwal poli · {{ facility.name }}</h1>
+  <p>Tambahkan sesi hanya untuk faskes besar yang menggunakan antrean poli. Setelah sesi pertama ditambahkan, pengajuan baru wajib memilih sesi aktif.</p>
+  <form method="post" class="card p-5">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Nama poli<input class="form-control" name="clinic" maxlength="80" required></label>
+    <label>Jenis layanan<select class="form-control" name="service_type">{% for key, label in kinds.items() %}<option value="{{ key }}">{{ label }}</option>{% endfor %}</select></label>
+    <label>Hari<select class="form-control" name="weekday">{% for day in days %}<option value="{{ loop.index0 }}">{{ day }}</option>{% endfor %}</select></label>
+    <label>Buka (WIB)<input class="form-control" type="time" required name="opens"></label>
+    <label>Tutup (WIB)<input class="form-control" type="time" required name="closes"></label>
+    <button class="btn btn-primary">Tambah sesi mingguan</button>
+  </form>
+  <h2>Sesi aktif</h2>
+  {% for slot in slots %}
+    <form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      {{ slot.clinic }} · {{ kinds[slot.service_type] }} · {{ days[slot.weekday] }} {{ slot.opens.strftime('%H:%M') }}–{{ slot.closes.strftime('%H:%M') }} WIB
+      <button class="btn btn-outline-primary" name="retire" value="{{ slot.id }}">Nonaktifkan sesi</button>
+    </form>
+  {% else %}<p>Belum ada sesi aktif.</p>{% endfor %}
+</div>
+{% endblock %}

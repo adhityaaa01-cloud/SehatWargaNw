@@ -1,10 +1,12 @@
+import re
 import secrets
 import string
 from datetime import datetime, timezone
 from sqlalchemy import select
+from sqlalchemy.exc import IntegrityError
 from app.extensions import db
 from app.models.user import User
-from app.models.participant import Participant
+from app.models.participant import Participant, SimulationIdentity
 
 
 def generate_participant_number(year: int = None) -> str:
@@ -41,6 +43,7 @@ def register_citizen(
     birth_date,
     gender: str,
     service_class: str,
+    *, nik=None, birthplace=None, domicile=None,
 ) -> tuple[User, Participant]:
     """
     Atomically creates a citizen User and associated Participant record.
@@ -52,6 +55,16 @@ def register_citizen(
         raise ValueError("Kelas layanan tidak valid.")
     cleaned_name = name.strip()
     cleaned_email = email.strip().lower()
+
+    if any(value is not None for value in (nik, birthplace, domicile)):
+        if not re.fullmatch(r"000000[0-9]{10}", nik or ""):
+            raise ValueError("NIK simulasi harus 16 digit dan diawali 000000.")
+        if nik[6:12] != birth_date.strftime("%d%m%y"):
+            raise ValueError("Enam digit setelah awalan NIK simulasi harus sesuai dengan tanggal lahir (DDMMYY).")
+        if not all(value and 1 <= len(value.strip()) <= 100 for value in (birthplace, domicile)):
+            raise ValueError("Tempat lahir dan kota domisili wajib diisi, maksimal 100 karakter.")
+        if db.session.scalar(select(SimulationIdentity.participant_id).filter_by(nik=nik)) is not None:
+            raise ValueError("NIK simulasi sudah digunakan. Pilih empat digit urutan lain.")
 
     # Double check unique email
     existing_user = db.session.execute(
@@ -86,10 +99,17 @@ def register_citizen(
             service_class=service_class,
             registered_at=datetime.now(timezone.utc),
         )
+        if nik is not None:
+            participant.simulation_identity = SimulationIdentity(nik=nik, birthplace=birthplace.strip(), domicile=domicile.strip())
         db.session.add(participant)
         db.session.commit()
 
         return user, participant
+    except IntegrityError:
+        db.session.rollback()
+        if nik and db.session.scalar(select(SimulationIdentity.participant_id).filter_by(nik=nik)) is not None:
+            raise ValueError("NIK simulasi sudah digunakan. Pilih empat digit urutan lain.") from None
+        raise
     except Exception:
         db.session.rollback()
         raise

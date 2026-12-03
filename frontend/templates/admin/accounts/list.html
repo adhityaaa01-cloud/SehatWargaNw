@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Akun warga · SehatWarga{% endblock %}
+{% block content %}
+<div class="container dashboard-wrapper">
+  <h1>Akun warga</h1>
+  <form class="filter-bar" method="get">
+    <label for="account-query">Cari ID pengguna, nama, email, atau nomor peserta</label>
+    <input class="form-control" id="account-query" type="search" name="q" maxlength="150" value="{{ term }}">
+    <button class="btn btn-primary">Cari</button>
+  </form>
+  <div class="table-responsive"><table class="table">
+    <thead><tr><th>ID pengguna</th><th>Nama akun</th><th>Email</th><th>Status akun</th></tr></thead>
+    <tbody>{% for account in page.items %}
+      <tr><td>{{ account.id }}</td><td><a href="{{ url_for('admin.account_detail', user_id=account.id) }}">{{ account.name }}</a></td>
+      <td>{{ account.email }}</td><td>{{ 'Aktif' if account.is_active else 'Nonaktif' }}</td></tr>
+    {% else %}<tr><td colspan="4">Tidak ada akun warga yang ditemukan.</td></tr>{% endfor %}</tbody>
+  </table></div>
+  {% if page.pages > 1 %}<nav class="pagination" aria-label="Halaman akun">
+    {% if page.has_prev %}<a href="{{ url_for('admin.accounts', page=page.prev_num, q=term) }}">Sebelumnya</a>{% endif %}
+    <span>Halaman {{ page.page }} dari {{ page.pages }}</span>
+    {% if page.has_next %}<a href="{{ url_for('admin.accounts', page=page.next_num, q=term) }}">Berikutnya</a>{% endif %}
+  </nav>{% endif %}
+</div>
+{% endblock %}

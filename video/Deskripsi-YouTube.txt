@@ -1,0 +1,24 @@
+SehatWarga | Demonstrasi Proyek Workshop Pemrograman Framework | 2 D3 IT B
+
+Video laporan akhir ini mengikuti warga yang mengajukan kunjungan untuk anggota keluarganya. Petugas memverifikasi permohonan dan menetapkan jadwal. Warga kemudian memeriksa status dan nomor antrean dari akun yang sama. Demonstrasi juga mencakup kartu peserta digital, peta fasilitas kesehatan, pembayaran iuran simulasi, kuitansi, pengaduan, notifikasi, dan Asisten SehatWarga.
+
+Mata kuliah: Workshop Pemrograman Framework
+Kelas: 2 D3 IT B
+Dosen pengampu: Evianita Dewi Fajrianti, S.Tr.T., M.Tr.T., Ph.D.
+GitHub: https://github.com/adhityaaa01-cloud/SehatWargaNw
+
+SehatWarga merupakan prototipe akademik independen. Identitas peserta, jadwal kunjungan, dan transaksi dalam demonstrasi menggunakan data simulasi.
+
+Bab video
+00:00 Pembuka
+00:42 Kepesertaan
+01:23 Direktori fasilitas
+02:40 Verifikasi petugas
+03:21 Hasil untuk warga
+03:48 Iuran dan pembayaran
+04:29 Pengaduan
+05:11 Pemberitahuan
+05:23 Asisten SehatWarga
+05:48 Pengelolaan fasilitas
+06:01 Teknologi
+06:18 Penutup

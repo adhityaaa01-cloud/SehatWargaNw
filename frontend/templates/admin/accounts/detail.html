@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Detail akun warga · SehatWarga{% endblock %}
+{% macro field(label, value) %}
+<div class="profile-field"><dt class="profile-field-label">{{ label }}</dt><dd class="profile-field-value">{{ value }}</dd></div>
+{% endmacro %}
+{% block content %}
+<div class="container dashboard-wrapper">
+  <a href="{{ url_for('admin.accounts') }}">← Akun warga</a>
+  <section class="profile-card">
+    <h1>{{ account.name }}</h1>
+    <dl class="profile-grid">
+      {{ field('ID pengguna', account.id) }}
+      {{ field('Email', account.email) }}
+      {{ field('Status akun', 'Aktif' if account.is_active else 'Nonaktif') }}
+      {{ field('Akun dibuat', account.created_at|wib_datetime) }}
+      {{ field('Akun diperbarui', account.updated_at|wib_datetime) }}
+    </dl>
+    <h2>Kepesertaan</h2>
+    {% if person %}<dl class="profile-grid">
+      {{ field('Nomor peserta', person.participant_number) }}
+      {{ field('Nama peserta', person.full_name) }}
+      {% set identity = person.simulation_identity %}
+      {% if identity %}
+        {{ field('NIK simulasi', '•••• •••• •••• ' ~ identity.nik[-4:]) }}
+        {{ field('Tempat lahir', identity.birthplace) }}
+        {{ field('Domisili', identity.domicile) }}
+      {% endif %}
+      {{ field('Status kepesertaan', 'Aktif' if person.membership_status == 'ACTIVE' else 'Nonaktif') }}
+      {{ field('Tanggal lahir', person.birth_date.strftime('%d/%m/%Y')) }}
+      {{ field('Jenis kelamin', {'MALE':'Laki-laki','FEMALE':'Perempuan'}.get(person.gender, person.gender)) }}
+      {{ field('Kelas layanan', person.service_class.replace('CLASS_', 'Kelas ')) }}
+      {{ field('Peserta terdaftar', person.registered_at|wib_datetime) }}
+    </dl>{% else %}<p>Akun ini belum memiliki data kepesertaan.</p>{% endif %}
+    {% if account.is_active %}<a class="btn btn-primary" href="{{ url_for('notifications.index', recipient=account.id) }}">Kirim notifikasi ke warga ini</a>{% endif %}
+  </section>
+</div>
+{% endblock %}

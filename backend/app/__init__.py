@@ -67,6 +67,8 @@ def create_app(config_class=Config):
     from app.routes.facilities import facilities_bp
     from app.routes.assistant import assistant_bp
 
+    from app.routes.notifications import bp as notifications_bp
+    flask_app.register_blueprint(notifications_bp)
     flask_app.register_blueprint(main_bp)
     flask_app.register_blueprint(auth_bp)
     flask_app.register_blueprint(citizen_bp)

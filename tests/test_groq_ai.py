@@ -69,15 +69,15 @@ class GroqProviderTest(unittest.TestCase):
                 self.assertEqual(status, 200)
             sdk.assert_not_called()
 
-    def test_facility_response_uses_database_results(self):
+    def test_facility_response_uses_mapbox(self):
         with patch('groq.Groq') as sdk, patch(
-            'app.services.assistant_service.search_facilities', return_value=[]
+            'app.services.mapbox_service.search', return_value={'facilities': []}
         ) as search:
             result, status = process_assistant_chat('cari klinik di surabaya')
         self.assertEqual(status, 200)
         self.assertEqual(result['facilities'], [])
         self.assertEqual(result['intent'], 'FACILITY_SEARCH')
-        search.assert_called()
+        search.assert_called_once_with(query='', city='Surabaya', facility_type='CLINIC')
         sdk.assert_not_called()
 
     def test_sdk_unavailable_uses_local_fallback(self):

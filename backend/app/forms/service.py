@@ -1,6 +1,6 @@
 from datetime import date
 from flask_wtf import FlaskForm
-from wtforms import SelectField, DateField, TextAreaField, SubmitField
+from wtforms import TimeField, SelectField, DateField, TextAreaField, SubmitField
 from wtforms.validators import DataRequired, Length, Optional, ValidationError
 
 
@@ -61,6 +61,7 @@ class ServiceRequestForm(FlaskForm):
 
 
 class ScheduleServiceRequestForm(FlaskForm):
+    scheduled_time = TimeField("Jam kunjungan (WIB)", validators=[Optional()])
     scheduled_date = DateField(
         "Tanggal Layanan Ditetapkan",
         format="%Y-%m-%d",

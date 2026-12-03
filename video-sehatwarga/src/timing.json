@@ -1,0 +1,367 @@
+[
+  {
+    "id": "pagi",
+    "start": 0,
+    "frames": 450,
+    "captions": [
+      {
+        "in": 22,
+        "out": 100,
+        "lines": [
+          "Pagi itu, Budi masih meringkuk di sofa."
+        ]
+      },
+      {
+        "in": 125,
+        "out": 202,
+        "lines": [
+          "Badannya terasa kurang enak,",
+          "dan kepalanya berat."
+        ]
+      },
+      {
+        "in": 220,
+        "out": 312,
+        "lines": [
+          "Ia melirik jam, lalu meraih",
+          "ponselnya pelan-pelan."
+        ]
+      },
+      {
+        "in": 332,
+        "out": 422,
+        "lines": [
+          "Budi menarik napas. Dari mana ia harus mulai?"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bingung",
+    "start": 450,
+    "frames": 450,
+    "captions": [
+      {
+        "in": 20,
+        "out": 77,
+        "lines": [
+          "Yang dekat rumah ada di mana, ya?"
+        ]
+      },
+      {
+        "in": 99,
+        "out": 179,
+        "lines": [
+          "Apa saja yang perlu",
+          "disiapkan sebelum berangkat?"
+        ]
+      },
+      {
+        "in": 193,
+        "out": 326,
+        "lines": [
+          "Budi teringat kursi ruang tunggu",
+          "yang pernah didudukinya lama sekali."
+        ]
+      },
+      {
+        "in": 347,
+        "out": 426,
+        "lines": [
+          "Kali ini, ia ingin punya rencana dulu."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "portal",
+    "start": 900,
+    "frames": 390,
+    "captions": [
+      {
+        "in": 15,
+        "out": 141,
+        "lines": [
+          "Budi membuka laptop.",
+          "Di situlah ia menemukan SehatWarga."
+        ]
+      },
+      {
+        "in": 160,
+        "out": 263,
+        "lines": [
+          "Di portal ini, ia bisa",
+          "mencari fasilitas kesehatan"
+        ]
+      },
+      {
+        "in": 263,
+        "out": 360,
+        "lines": [
+          "dan menyiapkan urusan",
+          "administrasinya dalam satu tempat."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fasilitas",
+    "start": 1290,
+    "frames": 570,
+    "captions": [
+      {
+        "in": 12,
+        "out": 90,
+        "lines": [
+          "Pertama, Budi membuka direktori fasilitas."
+        ]
+      },
+      {
+        "in": 101,
+        "out": 265,
+        "lines": [
+          "Ia bisa mencari nama atau wilayah,",
+          "lalu menyaring rumah sakit, puskesmas, atau klinik."
+        ]
+      },
+      {
+        "in": 279,
+        "out": 446,
+        "lines": [
+          "Peta membantunya melihat pilihan. Dengan izin",
+          "lokasi, ia juga bisa mencari di sekitarnya."
+        ]
+      },
+      {
+        "in": 461,
+        "out": 550,
+        "lines": [
+          "Budi membuka detail untuk",
+          "memeriksa alamat tujuan."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "akun",
+    "start": 1860,
+    "frames": 480,
+    "captions": [
+      {
+        "in": 12,
+        "out": 110,
+        "lines": [
+          "Sesudah menentukan tujuan,",
+          "Budi masuk ke akun warga."
+        ]
+      },
+      {
+        "in": 121,
+        "out": 294,
+        "lines": [
+          "Di dasbor, ia melihat ringkasan,",
+          "lalu membuka profil dan kartu peserta digital."
+        ]
+      },
+      {
+        "in": 309,
+        "out": 460,
+        "lines": [
+          "Data keluarga juga bisa ia kelola di sini,",
+          "kalau suatu hari ia perlu membantu mereka."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pengajuan",
+    "start": 2340,
+    "frames": 540,
+    "captions": [
+      {
+        "in": 12,
+        "out": 132,
+        "lines": [
+          "Untuk kunjungan ini, Budi memilih",
+          "dirinya sendiri sebagai penerima."
+        ]
+      },
+      {
+        "in": 143,
+        "out": 295,
+        "lines": [
+          "Ia mengisi fasilitas tujuan, jenis layanan,",
+          "dan rencana tanggal kunjungan."
+        ]
+      },
+      {
+        "in": 306,
+        "out": 445,
+        "lines": [
+          "Budi membaca ulang isinya. Sudah pas.",
+          "Ia pun menekan tombol kirim."
+        ]
+      },
+      {
+        "in": 460,
+        "out": 520,
+        "lines": [
+          "Nomor pengajuannya muncul di layar."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "status",
+    "start": 2880,
+    "frames": 540,
+    "captions": [
+      {
+        "in": 20,
+        "out": 142,
+        "lines": [
+          "Di meja petugas, pengajuan Budi",
+          "masuk ke daftar yang perlu diperiksa."
+        ]
+      },
+      {
+        "in": 153,
+        "out": 312,
+        "lines": [
+          "Petugas membuka pengajuannya, memeriksa",
+          "data, lalu menetapkan jadwal simulasi."
+        ]
+      },
+      {
+        "in": 327,
+        "out": 433,
+        "lines": [
+          "Ketika membuka riwayat,",
+          "Budi melihat statusnya sudah berubah."
+        ]
+      },
+      {
+        "in": 444,
+        "out": 520,
+        "lines": [
+          "Jadwalnya bisa ia buka lagi kapan perlu."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "administrasi",
+    "start": 3420,
+    "frames": 540,
+    "captions": [
+      {
+        "in": 12,
+        "out": 142,
+        "lines": [
+          "Sambil mengecek akunnya, Budi mampir",
+          "ke menu Iuran untuk melihat tagihan."
+        ]
+      },
+      {
+        "in": 153,
+        "out": 294,
+        "lines": [
+          "Di prototipe ini, pembayaran disimulasikan.",
+          "Bukti bayarnya bisa dibuka kembali."
+        ]
+      },
+      {
+        "in": 307,
+        "out": 436,
+        "lines": [
+          "Kalau ada kendala administrasi,",
+          "Budi juga bisa mengirim pengaduan"
+        ]
+      },
+      {
+        "in": 436,
+        "out": 520,
+        "lines": [
+          "dan melihat tanggapan",
+          "petugas dari tiket yang sama."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "asisten",
+    "start": 3960,
+    "frames": 690,
+    "captions": [
+      {
+        "in": 12,
+        "out": 163,
+        "lines": [
+          "Ada satu hal lagi yang ingin Budi pastikan.",
+          "Letak riwayat iurannya, di mana, ya?"
+        ]
+      },
+      {
+        "in": 174,
+        "out": 272,
+        "lines": [
+          "Asisten SehatWarga menunjukkan",
+          "menu yang perlu dibuka."
+        ]
+      },
+      {
+        "in": 285,
+        "out": 441,
+        "lines": [
+          "Budi pun bertanya, kalau pengajuannya",
+          "sudah dikirim, ia harus membuka apa?"
+        ]
+      },
+      {
+        "in": 452,
+        "out": 537,
+        "lines": [
+          "Asisten mengarahkannya ke Riwayat Layanan."
+        ]
+      },
+      {
+        "in": 549,
+        "out": 670,
+        "lines": [
+          "Percakapan itu tersimpan di akun Budi,",
+          "jadi ia bisa membukanya lagi."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "berangkat",
+    "start": 4650,
+    "frames": 450,
+    "captions": [
+      {
+        "in": 21,
+        "out": 101,
+        "lines": [
+          "Budi menutup laptop dan menyandang tasnya."
+        ]
+      },
+      {
+        "in": 120,
+        "out": 237,
+        "lines": [
+          "Sekarang ia tahu ke mana harus pergi,",
+          "dan di mana memeriksa pengajuannya."
+        ]
+      },
+      {
+        "in": 250,
+        "out": 375,
+        "lines": [
+          "Ia tersenyum kecil. Pagi itu,",
+          "ia akhirnya tahu harus mulai dari mana."
+        ]
+      }
+    ]
+  }
+]

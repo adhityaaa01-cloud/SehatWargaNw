@@ -99,13 +99,83 @@ document.addEventListener('DOMContentLoaded', () => {
     retry();
   }
   function hasCoords(f) {return typeof f.latitude==='number' && Number.isFinite(f.latitude) && Math.abs(f.latitude)<=90 && typeof f.longitude==='number' && Number.isFinite(f.longitude) && Math.abs(f.longitude)<=180;}
-  function facilityCard(f) {
-    const card=el('article','facility-result-item');
+  let detail = null;
+  let selectedCard = null;
+  let detailRequest = 0;
+  function toggleDetail() {
+    const visible = Boolean(detail && window.history.state?.serviceDetail);
+    workspace.style.display = visible ? 'none' : '';
+    if (detail) detail.hidden = !visible;
+    if (visible) {
+      detail.querySelector('[data-return-assistant]').focus();
+    } else {
+      selectedCard?.querySelector('button')?.focus({preventScroll:true});
+      maps.forEach(map => map.resize());
+    }
+  }
+  window.addEventListener('popstate', toggleDetail);
+
+  async function openDetail(card, facility, origin) {
+    const sequence = ++detailRequest;
+    const button = card.querySelector('button');
+    button.disabled = true;
+    try {
+      const response = await fetch(card.action, {method:'POST', body:new FormData(card), cache:'no-store'});
+      if (!response.ok) throw new Error();
+      const page = new DOMParser().parseFromString(await response.text(), 'text/html');
+      const section = page.querySelector('[data-service-detail]');
+      if (!section) throw new Error();
+      if (sequence !== detailRequest) return;
+      detail?.remove();
+      detail = section;
+      selectedCard = card;
+      workspace.after(detail);
+      detail.querySelector('[data-return-assistant]').addEventListener('click', event => {
+        event.preventDefault();
+        window.history.back();
+      });
+      window.history.pushState({serviceDetail:true}, '', '#rincian-layanan');
+      toggleDetail();
+      initFacilityDetailMap('service-location-map', {...facility, lat:facility.latitude,
+        lng:facility.longitude, type_label:facility.facility_type_label}, origin);
+    } catch {
+      if (!card.querySelector('[role="alert"]')) {
+        const error = el('p','text-danger','Rincian belum dapat dimuat. Coba lagi atau muat ulang halaman Asisten.');
+        error.setAttribute('role','alert');
+        card.append(error);
+      }
+    } finally {
+      button.disabled = false;
+    }
+  }
+  function facilityCard(f, origin) {
+    const card=el('form','facility-result-item');
+    card.method='post';
+    card.action=form.dataset.serviceLocation || '/citizen/services/location';
+    card.addEventListener('submit', event => {
+      event.preventDefault();
+      openDetail(card, f, origin);
+    });
+    const fields={csrf_token:csrf, name:f.name, type_label:f.facility_type_label, address:f.address,
+      city:f.city, phone:f.phone, lat:f.latitude, lng:f.longitude};
+    if(origin && hasCoords(origin)){
+      fields.origin_lat=origin.latitude;
+      fields.origin_lng=origin.longitude;
+    }
+    for(const [name,value] of Object.entries(fields)){
+      if(value==null) continue;
+      const field=document.createElement('input');
+      field.type='hidden';field.name=name;field.value=value;card.append(field);
+    }
     card.append(el('h2','facility-result-name',f.name),el('p','facility-result-meta',`${f.facility_type_label || f.facility_type} · ${f.city || ''}`),el('p','facility-result-meta',f.address || 'Alamat belum tersedia'));
     if(f.phone && f.phone!=='-') card.append(el('p','facility-result-meta',`Telepon: ${f.phone}`));
     if(hasCoords(f)) card.append(el('p','facility-result-meta',`${f.latitude}, ${f.longitude}`));
     if(typeof f.distance_km==='number') card.append(el('p','facility-result-distance',`± ${f.distance_km} km (perkiraan garis lurus)`));
-    if(Number.isInteger(f.id) && f.id>0) {const link=el('a','facility-result-link','Lihat Detail Fasilitas →');link.href=`/facilities/${f.id}`;card.append(link);}
+    const button=el('button','btn btn-outline-primary','Lihat rincian layanan dan rute');
+    button.type='submit';card.append(button);
+    card.addEventListener('click',event=>{
+      if(!event.target.closest('button') && !window.getSelection()?.toString()) card.requestSubmit();
+    });
     return card;
   }
   function render(data) {
@@ -128,7 +198,7 @@ document.addEventListener('DOMContentLoaded', () => {
       });card.append(button);bubble.append(card);
     }
     if(Array.isArray(data.facilities) && data.facilities.length) {
-      const list=el('div','facility-results-list');data.facilities.slice(0,5).forEach(f=>list.append(facilityCard(f)));bubble.append(list);
+      const list=el('div','facility-results-list');data.facilities.slice(0,5).forEach(f=>list.append(facilityCard(f,data.user_location)));bubble.append(list);
       const facilities=data.facilities.filter(hasCoords);
       if(facilities.length) {
         const mapElement=el('div','assistant-map');mapElement.setAttribute('aria-label','Peta fasilitas hasil pencarian');bubble.append(mapElement);
@@ -141,7 +211,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if(map) {
           maps.push(map);
           const points=facilities.map(f=>({...f,lat:f.latitude,lng:f.longitude,type_label:f.facility_type_label}));
-          points.forEach((f,i)=>addFacilityMarker(map,f,facilityCard(facilities[i])));
+          points.forEach((f,i)=>addFacilityMarker(map,f,facilityCard(facilities[i],data.user_location)));
           if(data.user_location && hasCoords(data.user_location)) {
             const user={lat:data.user_location.latitude,lng:data.user_location.longitude};
             addFacilityMarker(map,user,el('strong','','Lokasi Anda'),'#0B8179');points.push(user);
@@ -160,7 +230,12 @@ document.addEventListener('DOMContentLoaded', () => {
     currentTitle.textContent=transcript[0].question.slice(0,60);
     for(const turn of transcript) {
       row(turn.question,true);
-      row(turn.answer);
+      if (turn.answer.includes('izinkan akses lokasi Anda melalui tombol di bawah.')) {
+        const kind = turn.answer.match(/fasilitas kesehatan \(([A-Z_]+)\)/);
+        render({message:turn.answer, requires_location:true, facility_type:kind?.[1]});
+      } else {
+        row(turn.answer);
+      }
       remember(turn.question,turn.answer.startsWith('Status kepesertaan Anda:') ? 'Lihat kepesertaan melalui akun warga.' : turn.answer);
     }
     messages.scrollTop=messages.scrollHeight;

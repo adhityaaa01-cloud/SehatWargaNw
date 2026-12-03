@@ -1,0 +1,22 @@
+<form method="POST" action="{{ url_for('admin.service_schedule', request_id=req.id) }}">
+            {{ schedule_form.hidden_tag() }}
+            <div class="grid grid-two gap-14px mb-14px">
+              <div class="form-group">
+                <label for="scheduled_date" class="text-xs font-semibold text-body block mb-1">
+                  Tanggal Layanan <span class="text-danger">*</span>
+                </label>
+                {{ schedule_form.scheduled_date(class="form-control" + (" is-invalid" if schedule_form.scheduled_date.errors else ""), type="date", style="font-size: 13px;") }}
+                {% for error in schedule_form.scheduled_date.errors %}
+                  <div class="form-error text-danger text-xs mt-1">{{ error }}</div>
+                {% endfor %}
+              </div>
+              <div class="form-group">{{ schedule_form.scheduled_time.label }} {{ schedule_form.scheduled_time(class="form-control", required=true) }}</div>
+              <div class="form-group">
+                <label for="note" class="text-xs font-semibold text-body block mb-1">Catatan Jadwal / Poli</label>
+                {{ schedule_form.note(class="form-control", placeholder="Contoh: Poli Umum Lt. 2 pukul 09:00", style="font-size: 13px; height: 38px;") }}
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-rounded text-sm" style="background: #7c3aed; border-color: #7c3aed;">
+              Tetapkan Jadwal Layanan
+            </button>
+          </form>

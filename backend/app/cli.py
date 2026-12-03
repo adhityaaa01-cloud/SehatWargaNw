@@ -59,113 +59,38 @@ def register_cli_commands(app):
 
     @app.cli.command("seed-facilities")
     def seed_facilities():
-        """Menambahkan data fasilitas kesehatan simulasi SehatWarga secara idempoten."""
+        """Siapkan tujuan pengajuan simulasi di wilayah awal peta, Lamongan."""
         from app.models.health_facility import HealthFacility
 
-        dummy_facilities = [
-            {
-                "facility_code": "FS-SBY-001",
-                "name": "Puskesmas Simulasi SehatWarga Sentral",
-                "facility_type": "PUSKESMAS",
-                "address": "Jl. Pemuda No. 12, Embong Kaliasin",
-                "city": "Surabaya",
-                "phone": "031-5312001",
-                "latitude": -7.2655000,
-                "longitude": 112.7518000,
-                "is_active": True,
-            },
-            {
-                "facility_code": "FS-SBY-002",
-                "name": "Rumah Sakit Umum Simulasi SehatWarga Utama",
-                "facility_type": "HOSPITAL",
-                "address": "Jl. Dharmahusada No. 45, Gubeng",
-                "city": "Surabaya",
-                "phone": "031-5034002",
-                "latitude": -7.2690000,
-                "longitude": 112.7630000,
-                "is_active": True,
-            },
-            {
-                "facility_code": "FS-SBY-003",
-                "name": "Klinik Pratama Simulasi SehatWarga Sejahtera",
-                "facility_type": "CLINIC",
-                "address": "Jl. Raya Darmo No. 88, Tegalsari",
-                "city": "Surabaya",
-                "phone": "031-5678003",
-                "latitude": -7.2880000,
-                "longitude": 112.7380000,
-                "is_active": True,
-            },
-            {
-                "facility_code": "FS-SBY-004",
-                "name": "Klinik Gigi Simulasi SehatWarga Senyum Indah",
-                "facility_type": "DENTAL_CLINIC",
-                "address": "Jl. Mayjen Sungkono No. 102, Dukuh Pakis",
-                "city": "Surabaya",
-                "phone": "031-5621004",
-                "latitude": -7.2915000,
-                "longitude": 112.7150000,
-                "is_active": True,
-            },
-            {
-                "facility_code": "FS-SDA-005",
-                "name": "Puskesmas Simulasi SehatWarga Waru",
-                "facility_type": "PUSKESMAS",
-                "address": "Jl. Raya Waru No. 15, Waru",
-                "city": "Sidoarjo",
-                "phone": "031-8532005",
-                "latitude": -7.3550000,
-                "longitude": 112.7480000,
-                "is_active": True,
-            },
-            {
-                "facility_code": "FS-SDA-006",
-                "name": "Rumah Sakit Khusus Simulasi SehatWarga Medika",
-                "facility_type": "HOSPITAL",
-                "address": "Jl. Pahlawan No. 70, Sidokumpul",
-                "city": "Sidoarjo",
-                "phone": "031-8945006",
-                "latitude": -7.4478000,
-                "longitude": 112.7180000,
-                "is_active": True,
-            },
-            {
-                "facility_code": "FS-MLG-007",
-                "name": "Klinik Pratama Simulasi SehatWarga Brawijaya",
-                "facility_type": "CLINIC",
-                "address": "Jl. Ijen No. 25, Klojen",
-                "city": "Malang",
-                "phone": "0341-367007",
-                "latitude": -7.9730000,
-                "longitude": 112.6240000,
-                "is_active": True,
-            },
-        ]
-
+        # Nama fasilitas: https://puskesmas-kembangbahu.lamongankab.go.id/posting/23358
+        destinations = {
+            "LMG-SOEGIRI": "RSUD dr. Soegiri Lamongan",
+            "LMG-MUHAMMADIYAH": "RS Muhammadiyah Lamongan",
+            "LMG-NASHRUL": "RS Nashrul Ummah Lamongan",
+            "LMG-CITRA": "RS Citra Medika Lamongan",
+            "LMG-PERMATA": "RS Permata Hati Lamongan",
+        }
         added_count = 0
-        existing_count = 0
-
-        for item in dummy_facilities:
-            facility = db.session.execute(
-                select(HealthFacility).filter_by(facility_code=item["facility_code"])
-            ).scalar_one_or_none()
-
-            if not facility:
-                new_facility = HealthFacility(
-                    facility_code=item["facility_code"],
-                    name=item["name"],
-                    facility_type=item["facility_type"],
-                    address=item["address"],
-                    city=item["city"],
-                    phone=item["phone"],
-                    latitude=item["latitude"],
-                    longitude=item["longitude"],
-                    is_active=item["is_active"],
-                )
-                db.session.add(new_facility)
+        for code, name in destinations.items():
+            if not db.session.scalar(select(HealthFacility.id).filter_by(facility_code=code)):
+                db.session.add(HealthFacility(facility_code=code, name=name, city="Lamongan",
+                                              facility_type="HOSPITAL", is_active=True))
                 added_count += 1
-            else:
-                existing_count += 1
+        existing_count = len(destinations) - added_count
+
+        # Keep historical references and any facilities renamed by administrators.
+        legacy = {
+            "FS-SBY-001": "Puskesmas Simulasi SehatWarga Sentral",
+            "FS-SBY-002": "Rumah Sakit Umum Simulasi SehatWarga Utama",
+            "FS-SBY-003": "Klinik Pratama Simulasi SehatWarga Sejahtera",
+            "FS-SBY-004": "Klinik Gigi Simulasi SehatWarga Senyum Indah",
+            "FS-SDA-005": "Puskesmas Simulasi SehatWarga Waru",
+            "FS-SDA-006": "Rumah Sakit Khusus Simulasi SehatWarga Medika",
+            "FS-MLG-007": "Klinik Pratama Simulasi SehatWarga Brawijaya",
+        }
+        for facility in db.session.scalars(select(HealthFacility).where(HealthFacility.facility_code.in_(legacy))):
+            if facility.name == legacy[facility.facility_code]:
+                facility.is_active = False
 
         db.session.commit()
         click.echo(
